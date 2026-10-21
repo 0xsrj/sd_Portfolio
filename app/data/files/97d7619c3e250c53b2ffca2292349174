@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+<linearGradient id="bg_2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07080B"/><stop offset="60%" stop-color="#0D0F16"/><stop offset="100%" stop-color="#141722"/></linearGradient>
+<radialGradient id="glow_2" cx="950" cy="315" r="460" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#10B981" stop-opacity="0.25"/><stop offset="60%" stop-color="#10B981" stop-opacity="0.04"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></radialGradient>
+<pattern id="grid_2" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern>
+<style>
+.t1{font-family:'Plus Jakarta Sans',-apple-system,sans-serif;font-weight:800;font-size:68px;letter-spacing:-2px;fill:#FFFFFF}
+.t2{font-family:'Plus Jakarta Sans',-apple-system,sans-serif;font-weight:500;font-size:24px;fill:#94A3B8}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:2px;fill:#10B981;text-transform:uppercase}
+.line{stroke:#10B981;stroke-width:1.5;stroke-dasharray:4 4;opacity:0.6}
+</style>
+</defs>
+<rect width="1200" height="630" fill="url(#bg_2)"/>
+<rect width="1200" height="630" fill="url(#grid_2)"/>
+<rect width="1200" height="630" fill="url(#glow_2)"/>
+<g transform="translate(850, 315)">
+  <circle r="190" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+  <circle r="130" fill="none" stroke="#10B981" stroke-width="1" stroke-dasharray="3 6" opacity="0.5"/>
+  <circle r="70" fill="none" stroke="#10B981" stroke-width="1.5" opacity="0.8"/>
+  <circle r="6" fill="#10B981"/>
+  <line x1="-240" y1="0" x2="240" y2="0" class="line"/>
+  <line x1="0" y1="-240" x2="0" y2="240" class="line"/>
+</g>
+<g transform="translate(80, 410)">
+  <text x="0" y="-36" class="mono">CASE STUDY · SURAJ DHAL · AI &amp; ACCESSIBILITY</text>
+  <text x="0" y="40" class="t1">Personal Website + Vault</text>
+  <text x="0" y="90" class="t2">Public portfolio, private vault & zero-leak CMS</text>
+</g>
+</svg>

@@ -1,0 +1,6496 @@
+{
+ "meta": {
+  "schema": 2,
+  "createdAt": "2026-10-12T16:17:04.564Z",
+  "product": "Personal Website + Private Vault + CMS — prototype"
+ },
+ "users": [
+  {
+   "id": "usr_owner",
+   "email": "owner@vault.local",
+   "name": "Suraj Dhal",
+   "role": "owner",
+   "salt": "a7936094acdede7ce9cde0dcde627ed0",
+   "pwHash": "dfe76e754daf826f79b86454116608913340a3fefae8492f63dcf329ff298b58",
+   "active": true,
+   "createdAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "usr_editor",
+   "email": "editor@vault.local",
+   "name": "Asha (demo editor)",
+   "role": "editor",
+   "salt": "6e9269d444da63f8ce534e067b1e32c9",
+   "pwHash": "073daeed1fc430caa210f22acd757f021c8d2ef9f626ba8b94f4963532dd9441",
+   "active": true,
+   "createdAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "usr_viewer",
+   "email": "viewer@vault.local",
+   "name": "Ravi (demo viewer)",
+   "role": "viewer",
+   "salt": "7d7b238643d0084da9e9a370a66213cf",
+   "pwHash": "e1e5da301144b2a486a7822d12f85d4f5e164a1563878452fd5edd0c76c6f45e",
+   "active": true,
+   "createdAt": "2026-10-12T16:17:04.564Z"
+  }
+ ],
+ "invitations": [],
+ "grants": [
+  {
+   "id": "gr_1",
+   "userId": "usr_editor",
+   "resourceType": "collection",
+   "resourceId": "col_projects",
+   "level": "edit",
+   "effect": "allow",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "by": "usr_owner"
+  },
+  {
+   "id": "gr_2",
+   "userId": "usr_editor",
+   "resourceType": "record",
+   "resourceId": "rec_p_site",
+   "level": "view",
+   "effect": "deny",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "by": "usr_owner"
+  },
+  {
+   "id": "gr_3",
+   "userId": "usr_viewer",
+   "resourceType": "record",
+   "resourceId": "rec_t_1",
+   "level": "view",
+   "effect": "allow",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "by": "usr_owner"
+  },
+  {
+   "id": "gr_4",
+   "userId": "usr_viewer",
+   "resourceType": "file",
+   "resourceId": "file_pitch",
+   "level": "view",
+   "effect": "allow",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "by": "usr_owner"
+  }
+ ],
+ "collections": [
+  {
+   "id": "col_facts",
+   "name": "Approved facts",
+   "icon": "✔",
+   "description": "Owner identity facts and their verification status. The Visibility Agent may only use Verified + public facts in public copy.",
+   "titleField": "f_fa_fact",
+   "fields": [
+    {
+     "id": "f_fa_fact",
+     "name": "Fact",
+     "type": "text",
+     "required": true,
+     "publishable": false
+    },
+    {
+     "id": "f_fa_value",
+     "name": "Value",
+     "type": "text",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_fa_status",
+     "name": "Status",
+     "type": "select",
+     "required": false,
+     "publishable": false,
+     "options": [
+      "Verified",
+      "Pending confirmation",
+      "Rejected"
+     ]
+    },
+    {
+     "id": "f_fa_public",
+     "name": "Approved for publication",
+     "type": "boolean",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_fa_evidence",
+     "name": "Evidence source",
+     "type": "text",
+     "required": false,
+     "publishable": false
+    }
+   ]
+  },
+  {
+   "id": "col_projects",
+   "name": "Projects",
+   "icon": "◆",
+   "description": "Portfolio projects. Only fields marked \"publishable\" ever reach the public site, and only for records that are published.",
+   "titleField": "f_p_title",
+   "publicRoute": "projects",
+   "fields": [
+    {
+     "id": "f_p_title",
+     "name": "Title",
+     "type": "text",
+     "required": true,
+     "publishable": true
+    },
+    {
+     "id": "f_p_summary",
+     "name": "Public summary",
+     "type": "longtext",
+     "required": false,
+     "publishable": true
+    },
+    {
+     "id": "f_p_role",
+     "name": "My role",
+     "type": "text",
+     "required": false,
+     "publishable": true
+    },
+    {
+     "id": "f_p_status",
+     "name": "Stage",
+     "type": "select",
+     "required": false,
+     "publishable": true,
+     "options": [
+      "Idea",
+      "Prototype",
+      "Pitching",
+      "Live"
+     ]
+    },
+    {
+     "id": "f_p_tags",
+     "name": "Tags",
+     "type": "multiselect",
+     "required": false,
+     "publishable": true,
+     "options": [
+      "Accessibility",
+      "AI",
+      "Odia",
+      "Web",
+      "Business"
+     ]
+    },
+    {
+     "id": "f_p_link",
+     "name": "Public link",
+     "type": "url",
+     "required": false,
+     "publishable": true
+    },
+    {
+     "id": "f_p_cover",
+     "name": "Cover image",
+     "type": "file",
+     "required": false,
+     "publishable": true
+    },
+    {
+     "id": "f_p_notes",
+     "name": "Internal notes",
+     "type": "longtext",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_p_budget",
+     "name": "Budget estimate",
+     "type": "currency",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_p_open",
+     "name": "Open tasks",
+     "type": "rollup",
+     "required": false,
+     "publishable": false,
+     "rollup": {
+      "collection": "col_tasks",
+      "via": "f_t_project",
+      "op": "count",
+      "where": {
+       "field": "f_t_status",
+       "neq": "Done"
+      }
+     }
+    },
+    {
+     "id": "f_p_tasks",
+     "name": "All tasks",
+     "type": "rollup",
+     "required": false,
+     "publishable": false,
+     "rollup": {
+      "collection": "col_tasks",
+      "via": "f_t_project",
+      "op": "count"
+     }
+    }
+   ]
+  },
+  {
+   "id": "col_tasks",
+   "name": "Tasks & reminders",
+   "icon": "☐",
+   "description": "Tasks with due dates. Setting \"Remind at\" creates a persisted scheduled job.",
+   "titleField": "f_t_title",
+   "fields": [
+    {
+     "id": "f_t_title",
+     "name": "Task",
+     "type": "text",
+     "required": true,
+     "publishable": false
+    },
+    {
+     "id": "f_t_status",
+     "name": "Status",
+     "type": "select",
+     "required": false,
+     "publishable": false,
+     "options": [
+      "To do",
+      "Doing",
+      "Done"
+     ]
+    },
+    {
+     "id": "f_t_priority",
+     "name": "Priority",
+     "type": "select",
+     "required": false,
+     "publishable": false,
+     "options": [
+      "Low",
+      "Medium",
+      "High"
+     ]
+    },
+    {
+     "id": "f_t_due",
+     "name": "Due",
+     "type": "date",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_t_project",
+     "name": "Project",
+     "type": "relation",
+     "required": false,
+     "publishable": false,
+     "relationTo": "col_projects"
+    },
+    {
+     "id": "f_t_remind",
+     "name": "Remind at",
+     "type": "datetime",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_t_flag",
+     "name": "Flag",
+     "type": "formula",
+     "required": false,
+     "publishable": false,
+     "formula": "if(and(not(empty({Due})), {Due} < today(), {Status} != \"Done\"), \"Overdue\", if({Priority} == \"High\", \"Focus\", \"\"))"
+    }
+   ]
+  },
+  {
+   "id": "col_academic",
+   "name": "Academic records",
+   "icon": "✎",
+   "description": "Private. Marksheets and scores. Sample rows only — replace with your own.",
+   "titleField": "f_a_subject",
+   "fields": [
+    {
+     "id": "f_a_subject",
+     "name": "Subject",
+     "type": "text",
+     "required": true,
+     "publishable": false
+    },
+    {
+     "id": "f_a_sem",
+     "name": "Semester",
+     "type": "select",
+     "required": false,
+     "publishable": false,
+     "options": [
+      "Sem 1",
+      "Sem 2",
+      "Sem 3",
+      "Sem 4"
+     ]
+    },
+    {
+     "id": "f_a_marks",
+     "name": "Marks",
+     "type": "number",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_a_max",
+     "name": "Max marks",
+     "type": "number",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_a_pct",
+     "name": "Percentage",
+     "type": "formula",
+     "required": false,
+     "publishable": false,
+     "formula": "if({Max marks} > 0, round({Marks} / {Max marks} * 100, 1), \"\")"
+    },
+    {
+     "id": "f_a_file",
+     "name": "Marksheet",
+     "type": "file",
+     "required": false,
+     "publishable": false
+    }
+   ]
+  },
+  {
+   "id": "col_contacts",
+   "name": "Contacts",
+   "icon": "☺",
+   "description": "Private contacts. Never published.",
+   "titleField": "f_c_name",
+   "fields": [
+    {
+     "id": "f_c_name",
+     "name": "Name",
+     "type": "text",
+     "required": true,
+     "publishable": false
+    },
+    {
+     "id": "f_c_org",
+     "name": "Organization",
+     "type": "text",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_c_role",
+     "name": "Relationship",
+     "type": "select",
+     "required": false,
+     "publishable": false,
+     "options": [
+      "Mentor",
+      "Collaborator",
+      "Client",
+      "Peer"
+     ]
+    },
+    {
+     "id": "f_c_email",
+     "name": "Email",
+     "type": "email",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_c_phone",
+     "name": "Phone",
+     "type": "phone",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_c_project",
+     "name": "Related project",
+     "type": "relation",
+     "required": false,
+     "publishable": false,
+     "relationTo": "col_projects"
+    },
+    {
+     "id": "f_c_notes",
+     "name": "Notes",
+     "type": "longtext",
+     "required": false,
+     "publishable": false
+    }
+   ]
+  },
+  {
+   "id": "col_media",
+   "name": "Music & video",
+   "icon": "♪",
+   "description": "Personal media library. Organize and download originals; no streaming or transcoding.",
+   "titleField": "f_m_title",
+   "fields": [
+    {
+     "id": "f_m_title",
+     "name": "Title",
+     "type": "text",
+     "required": true,
+     "publishable": false
+    },
+    {
+     "id": "f_m_creator",
+     "name": "Artist / creator",
+     "type": "text",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_m_kind",
+     "name": "Kind",
+     "type": "select",
+     "required": false,
+     "publishable": false,
+     "options": [
+      "Music",
+      "Video",
+      "Podcast",
+      "Recording"
+     ]
+    },
+    {
+     "id": "f_m_len",
+     "name": "Length (min)",
+     "type": "number",
+     "required": false,
+     "publishable": false
+    },
+    {
+     "id": "f_m_file",
+     "name": "File",
+     "type": "file",
+     "required": false,
+     "publishable": false
+    }
+   ]
+  }
+ ],
+ "records": [
+  {
+   "id": "rec_f_name",
+   "collectionId": "col_facts",
+   "values": {
+    "f_fa_fact": "Display name",
+    "f_fa_value": "Suraj Dhal",
+    "f_fa_status": "Pending confirmation",
+    "f_fa_public": true,
+    "f_fa_evidence": "Owner-approved profile"
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_f_loc",
+   "collectionId": "col_facts",
+   "values": {
+    "f_fa_fact": "Location",
+    "f_fa_value": "Bhubaneswar, Odisha, India",
+    "f_fa_status": "Pending confirmation",
+    "f_fa_public": true,
+    "f_fa_evidence": "Owner-approved profile"
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_f_edu",
+   "collectionId": "col_facts",
+   "values": {
+    "f_fa_fact": "Education",
+    "f_fa_value": "BBA, Utkal University (in progress)",
+    "f_fa_status": "Pending confirmation",
+    "f_fa_public": true,
+    "f_fa_evidence": "University records"
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_f_exp",
+   "collectionId": "col_facts",
+   "values": {
+    "f_fa_fact": "Experience",
+    "f_fa_value": "Freelance web developer (remote), Nov 2025 – Jun 2026",
+    "f_fa_status": "Pending confirmation",
+    "f_fa_public": true,
+    "f_fa_evidence": "LinkedIn profile export"
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_f_head",
+   "collectionId": "col_facts",
+   "values": {
+    "f_fa_fact": "Professional headline",
+    "f_fa_value": "Business student building AI-enabled tools for people and small businesses",
+    "f_fa_status": "Pending confirmation",
+    "f_fa_public": true,
+    "f_fa_evidence": "Draft — owner to approve"
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_f_email",
+   "collectionId": "col_facts",
+   "values": {
+    "f_fa_fact": "Personal email",
+    "f_fa_value": "personal.inbox@example.com",
+    "f_fa_status": "Verified",
+    "f_fa_public": false,
+    "f_fa_evidence": "Placeholder value"
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_f_phone",
+   "collectionId": "col_facts",
+   "values": {
+    "f_fa_fact": "Personal phone",
+    "f_fa_value": "+91 90000 12345",
+    "f_fa_status": "Verified",
+    "f_fa_public": false,
+    "f_fa_evidence": "Placeholder value"
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_p_ds",
+   "collectionId": "col_projects",
+   "values": {
+    "f_p_title": "DrushtiSathi",
+    "f_p_summary": "An Odia-first document reading assistant for blind and low-vision readers. It turns printed and digital Odia documents into speech, with simple controls designed around screen readers.",
+    "f_p_role": "Founder · product and pitch",
+    "f_p_status": "Pitching",
+    "f_p_tags": [
+     "Accessibility",
+     "AI",
+     "Odia"
+    ],
+    "f_p_link": "",
+    "f_p_cover": "file_cover_ds",
+    "f_p_notes": "STPI pitch deck v3 in the vault. Ask mentor about pilot schools before the demo day.",
+    "f_p_budget": 185000
+   },
+   "published": true,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-15T14:07:58.233Z",
+   "updatedBy": "usr_owner"
+  },
+  {
+   "id": "rec_p_vl",
+   "collectionId": "col_projects",
+   "values": {
+    "f_p_title": "VaaniLekh",
+    "f_p_summary": "The writing side of the same assistive suite: speak in Odia, review the text by ear, and save or share documents without needing to see the screen.",
+    "f_p_role": "Founder · product",
+    "f_p_status": "Prototype",
+    "f_p_tags": [
+     "Accessibility",
+     "AI",
+     "Odia"
+    ],
+    "f_p_link": "",
+    "f_p_cover": "file_cover_vl",
+    "f_p_notes": "Speech model shortlist still open. Do not publish the vendor comparison.",
+    "f_p_budget": 120000
+   },
+   "published": true,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_p_site",
+   "collectionId": "col_projects",
+   "values": {
+    "f_p_title": "Personal website + private vault",
+    "f_p_summary": "This site. A public portfolio, a private vault for documents and records, and a small CMS that publishes only the fields I approve.",
+    "f_p_role": "Designer and builder",
+    "f_p_status": "Prototype",
+    "f_p_tags": [
+     "Web"
+    ],
+    "f_p_link": "https://surajdhal.com",
+    "f_p_cover": "file_cover_site",
+    "f_p_notes": "Hosting budget target ₹300–₹500/month. Provider comparison pending.",
+    "f_p_budget": 6000
+   },
+   "published": true,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_p_idea",
+   "collectionId": "col_projects",
+   "values": {
+    "f_p_title": "MSME bookkeeping helper (idea)",
+    "f_p_summary": "Unpublished idea — not visible on the public site.",
+    "f_p_status": "Idea",
+    "f_p_tags": [
+     "Business",
+     "AI"
+    ],
+    "f_p_notes": "Talk to two shop owners first."
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_t_1",
+   "collectionId": "col_tasks",
+   "values": {
+    "f_t_title": "Finalize STPI pitch deck",
+    "f_t_status": "Doing",
+    "f_t_priority": "High",
+    "f_t_due": "2026-10-17",
+    "f_t_project": [
+     "rec_p_ds"
+    ],
+    "f_t_remind": "2026-10-12T16:19:04.568Z"
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_t_2",
+   "collectionId": "col_tasks",
+   "values": {
+    "f_t_title": "Record DrushtiSathi demo video",
+    "f_t_status": "To do",
+    "f_t_priority": "Medium",
+    "f_t_due": "2026-10-10",
+    "f_t_project": [
+     "rec_p_ds"
+    ]
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_t_3",
+   "collectionId": "col_tasks",
+   "values": {
+    "f_t_title": "Verify public profile facts",
+    "f_t_status": "To do",
+    "f_t_priority": "High",
+    "f_t_due": "2026-10-15",
+    "f_t_project": [
+     "rec_p_site"
+    ]
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_t_4",
+   "collectionId": "col_tasks",
+   "values": {
+    "f_t_title": "Connect Google Search Console",
+    "f_t_status": "To do",
+    "f_t_priority": "Medium",
+    "f_t_due": "2026-10-19",
+    "f_t_project": [
+     "rec_p_site"
+    ]
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_t_5",
+   "collectionId": "col_tasks",
+   "values": {
+    "f_t_title": "Shortlist speech models for VaaniLekh",
+    "f_t_status": "Done",
+    "f_t_priority": "Low",
+    "f_t_due": "2026-10-02",
+    "f_t_project": [
+     "rec_p_vl"
+    ]
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_a_1",
+   "collectionId": "col_academic",
+   "values": {
+    "f_a_subject": "SAMPLE — Principles of Management",
+    "f_a_sem": "Sem 1",
+    "f_a_marks": 71,
+    "f_a_max": 100,
+    "f_a_file": "file_marksheet"
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_a_2",
+   "collectionId": "col_academic",
+   "values": {
+    "f_a_subject": "SAMPLE — Business Communication",
+    "f_a_sem": "Sem 1",
+    "f_a_marks": 64,
+    "f_a_max": 80
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_a_3",
+   "collectionId": "col_academic",
+   "values": {
+    "f_a_subject": "SAMPLE — Financial Accounting",
+    "f_a_sem": "Sem 2",
+    "f_a_marks": 58,
+    "f_a_max": 100
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_c_1",
+   "collectionId": "col_contacts",
+   "values": {
+    "f_c_name": "Sample mentor",
+    "f_c_org": "Example incubator",
+    "f_c_role": "Mentor",
+    "f_c_email": "mentor@example.com",
+    "f_c_phone": "+91 90000 00001",
+    "f_c_project": [
+     "rec_p_ds"
+    ],
+    "f_c_notes": "Insfoys"
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-15T14:10:16.627Z",
+   "updatedBy": "usr_owner"
+  },
+  {
+   "id": "rec_c_2",
+   "collectionId": "col_contacts",
+   "values": {
+    "f_c_name": "Sample collaborator",
+    "f_c_org": "Example studio",
+    "f_c_role": "Collaborator",
+    "f_c_email": "collab@example.com",
+    "f_c_project": [
+     "rec_p_vl"
+    ]
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "rec_m_1",
+   "collectionId": "col_media",
+   "values": {
+    "f_m_title": "Pitch rehearsal recording",
+    "f_m_creator": "Me",
+    "f_m_kind": "Recording",
+    "f_m_len": 7
+   },
+   "published": false,
+   "archived": false,
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  }
+ ],
+ "files": [
+  {
+   "id": "file_cover_ds",
+   "name": "drushtisathi-cover.svg",
+   "mime": "image/svg+xml",
+   "size": 8806,
+   "key": "55bb21aeea5f983bedd7a9b0f50e0ee8",
+   "hash": "6606bd025ba1f8c94e4d4521a9a5b3fcce7b339a3ba6fb2dbd96c305c2ecd04c",
+   "uploadedAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T22:07:57.493Z",
+   "tags": [
+    "cover"
+   ],
+   "description": "",
+   "collectionId": "col_projects",
+   "recordId": "rec_p_ds",
+   "public": true,
+   "publicSlug": "drushtisathi-cover.svg",
+   "alt": "DrushtiSathi project cover"
+  },
+  {
+   "id": "file_cover_vl",
+   "name": "vaanilekh-cover.svg",
+   "mime": "image/svg+xml",
+   "size": 8792,
+   "key": "bae0b032c62fee192dffacf5f974c087",
+   "hash": "f03126bfd20eb8152e1ff558e6fc0f47f70b8744d3c1c845074e1b9bd1a315ba",
+   "uploadedAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T22:07:57.496Z",
+   "tags": [
+    "cover"
+   ],
+   "description": "",
+   "collectionId": "col_projects",
+   "recordId": "rec_p_vl",
+   "public": true,
+   "publicSlug": "vaanilekh-cover.svg",
+   "alt": "VaaniLekh project cover"
+  },
+  {
+   "id": "file_cover_site",
+   "name": "website-vault-cover.svg",
+   "mime": "image/svg+xml",
+   "size": 8817,
+   "key": "97d7619c3e250c53b2ffca2292349174",
+   "hash": "ecc9f653125f6e04ac23f5c0d71eef3fd2680ae88ce4254d7534fbb303522d3a",
+   "uploadedAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T22:07:57.496Z",
+   "tags": [
+    "cover"
+   ],
+   "description": "",
+   "collectionId": "col_projects",
+   "recordId": "rec_p_site",
+   "public": true,
+   "publicSlug": "website-vault-cover.svg",
+   "alt": ""
+  },
+  {
+   "id": "file_marksheet",
+   "name": "SAMPLE-marksheet-sem1.pdf",
+   "mime": "application/pdf",
+   "size": 772,
+   "key": "2be3b32e80656079c8e64b895e961070",
+   "hash": "52ec72efdea296e98516b16e3efde7983bda6dfe4dcbc830e57e32d1c2e6a004",
+   "uploadedAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z",
+   "tags": [
+    "sample",
+    "academic"
+   ],
+   "description": "",
+   "collectionId": "col_academic",
+   "recordId": "rec_a_1",
+   "public": false,
+   "publicSlug": null,
+   "alt": ""
+  },
+  {
+   "id": "file_pitch",
+   "name": "stpi-pitch-notes.txt",
+   "mime": "text/plain",
+   "size": 222,
+   "key": "12f4117df98e39fb6bb28710e6b32e94",
+   "hash": "f1c7b5aa5b2d8fa6516cf3676f16ad4a0248034ed4ea808dd98874a0dfb275c1",
+   "uploadedAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z",
+   "tags": [
+    "pitch"
+   ],
+   "description": "",
+   "collectionId": "col_projects",
+   "recordId": "rec_p_ds",
+   "public": false,
+   "publicSlug": null,
+   "alt": ""
+  },
+  {
+   "id": "file_private_photo",
+   "name": "private-id-scan.txt",
+   "mime": "text/plain",
+   "size": 62,
+   "key": "8ad802409d0fcee6deedb8977d6142e1",
+   "hash": "7e1eb9d0ad1364e39bd2a3f2c895cfa5afae168000acd652c02695598864984a",
+   "uploadedAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z",
+   "tags": [
+    "identity",
+    "private"
+   ],
+   "description": "",
+   "collectionId": null,
+   "recordId": null,
+   "public": false,
+   "publicSlug": null,
+   "alt": ""
+  }
+ ],
+ "pages": [
+  {
+   "id": "pg_home",
+   "slug": "",
+   "title": "Home",
+   "template": "standard",
+   "draft": {
+    "title": "Home",
+    "slug": "",
+    "seo": {
+     "title": "Suraj Dhal — AI-enabled tools for people and small businesses",
+     "description": "Suraj Dhal is a business management student in Bhubaneswar, India, building AI-enabled and accessible tools, including DrushtiSathi and VaaniLekh.",
+     "canonical": "",
+     "ogImage": "file_cover_site",
+     "noindex": false
+    },
+    "blocks": [
+     {
+      "id": "blk_68c86bb0",
+      "type": "hero",
+      "hidden": false,
+      "eyebrow": "Bhubaneswar, Odisha",
+      "heading": "I build practical, AI-enabled tools for people and small businesses.",
+      "text": "I study business management at Utkal University and spend the rest of my time turning ideas into working prototypes — most recently an Odia-first reading and writing suite for blind and low-vision users.",
+      "ctas": [
+       {
+        "label": "See my projects",
+        "href": "/projects"
+       },
+       {
+        "label": "Get in touch",
+        "href": "/contact",
+        "style": "secondary"
+       }
+      ],
+      "ornament": "ସୂରଜ",
+      "ornamentNote": "Suraj means sun"
+     },
+     {
+      "id": "blk_9f39ef8a",
+      "type": "projects",
+      "hidden": false,
+      "heading": "Selected projects",
+      "limit": 3
+     },
+     {
+      "id": "blk_9ba04961",
+      "type": "skills",
+      "hidden": false,
+      "heading": "What I work on",
+      "groups": [
+       {
+        "name": "Business",
+        "items": [
+         "Business management",
+         "MSME operations",
+         "Pitching and proposals"
+        ]
+       },
+       {
+        "name": "AI & product",
+        "items": [
+         "Prompt engineering",
+         "Prototyping with LLMs",
+         "Accessibility-first design"
+        ]
+       },
+       {
+        "name": "Craft",
+        "items": [
+         "Web development",
+         "Digital marketing",
+         "Visual design"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "blk_088ebbd1",
+      "type": "cta",
+      "hidden": false,
+      "heading": "Working on something similar?",
+      "text": "I am always happy to compare notes on assistive technology, AI tools and small-business software.",
+      "button": {
+       "label": "Contact me",
+       "href": "/contact"
+      }
+     }
+    ]
+   },
+   "versions": [
+    {
+     "id": "ver_04dd00bc",
+     "at": "2026-10-12T16:17:04.564Z",
+     "by": "usr_owner",
+     "note": "Initial publish (seed)",
+     "snapshot": {
+      "title": "Home",
+      "slug": "",
+      "seo": {
+       "title": "Suraj Dhal — AI-enabled tools for people and small businesses",
+       "description": "Suraj Dhal is a business management student in Bhubaneswar, India, building AI-enabled and accessible tools, including DrushtiSathi and VaaniLekh.",
+       "canonical": "",
+       "ogImage": "file_cover_site",
+       "noindex": false
+      },
+      "blocks": [
+       {
+        "id": "blk_68c86bb0",
+        "type": "hero",
+        "hidden": false,
+        "eyebrow": "Bhubaneswar, Odisha",
+        "heading": "I build practical, AI-enabled tools for people and small businesses.",
+        "text": "I study business management at Utkal University and spend the rest of my time turning ideas into working prototypes — most recently an Odia-first reading and writing suite for blind and low-vision users.",
+        "ctas": [
+         {
+          "label": "See my projects",
+          "href": "/projects"
+         },
+         {
+          "label": "Get in touch",
+          "href": "/contact",
+          "style": "secondary"
+         }
+        ],
+        "ornament": "ସୂରଜ",
+        "ornamentNote": "Suraj means sun"
+       },
+       {
+        "id": "blk_9f39ef8a",
+        "type": "projects",
+        "hidden": false,
+        "heading": "Selected projects",
+        "limit": 3
+       },
+       {
+        "id": "blk_9ba04961",
+        "type": "skills",
+        "hidden": false,
+        "heading": "What I work on",
+        "groups": [
+         {
+          "name": "Business",
+          "items": [
+           "Business management",
+           "MSME operations",
+           "Pitching and proposals"
+          ]
+         },
+         {
+          "name": "AI & product",
+          "items": [
+           "Prompt engineering",
+           "Prototyping with LLMs",
+           "Accessibility-first design"
+          ]
+         },
+         {
+          "name": "Craft",
+          "items": [
+           "Web development",
+           "Digital marketing",
+           "Visual design"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "blk_088ebbd1",
+        "type": "cta",
+        "hidden": false,
+        "heading": "Working on something similar?",
+        "text": "I am always happy to compare notes on assistive technology, AI tools and small-business software.",
+        "button": {
+         "label": "Contact me",
+         "href": "/contact"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "publishedVersionId": "ver_04dd00bc",
+   "status": "published",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "pg_about",
+   "slug": "about",
+   "title": "About",
+   "template": "standard",
+   "draft": {
+    "title": "About",
+    "slug": "about",
+    "seo": {
+     "title": "About Suraj Dhal — business student and builder in Bhubaneswar",
+     "description": "Background, education and experience of Suraj Dhal, a business management student at Utkal University working on AI-enabled and assistive technology.",
+     "canonical": "",
+     "ogImage": "",
+     "noindex": false
+    },
+    "blocks": [
+     {
+      "id": "blk_1ae09cce",
+      "type": "heading",
+      "hidden": false,
+      "text": "About Suraj",
+      "level": 1
+     },
+     {
+      "id": "blk_7858f125",
+      "type": "richtext",
+      "hidden": false,
+      "text": "I am a business management student at **Utkal University** in Bhubaneswar. My interests sit where business, technology and society meet: AI, computer science, philosophy and how tools change everyday work.\n\nRight now I am focused on **assistive technology in Odia** — software that lets blind and low-vision people read and write in their own language."
+     },
+     {
+      "id": "blk_d7a1d1c8",
+      "type": "timeline",
+      "hidden": false,
+      "heading": "Experience",
+      "items": [
+       {
+        "title": "Freelance web developer",
+        "org": "Remote",
+        "period": "Nov 2025 – Jun 2026",
+        "text": "Websites and small web tools for independent clients."
+       }
+      ]
+     },
+     {
+      "id": "blk_2a10098f",
+      "type": "timeline",
+      "hidden": false,
+      "heading": "Education",
+      "items": [
+       {
+        "title": "Bachelor of Business Administration (in progress)",
+        "org": "Utkal University, Bhubaneswar",
+        "period": "Ongoing",
+        "text": ""
+       }
+      ]
+     },
+     {
+      "id": "blk_b3cb2cc2",
+      "type": "linklist",
+      "hidden": false,
+      "heading": "Elsewhere",
+      "links": [
+       {
+        "label": "Website",
+        "href": "https://surajdhal.com"
+       }
+      ]
+     }
+    ]
+   },
+   "versions": [
+    {
+     "id": "ver_e54e0983",
+     "at": "2026-10-12T16:17:04.564Z",
+     "by": "usr_owner",
+     "note": "Initial publish (seed)",
+     "snapshot": {
+      "title": "About",
+      "slug": "about",
+      "seo": {
+       "title": "About Suraj Dhal — business student and builder in Bhubaneswar",
+       "description": "Background, education and experience of Suraj Dhal, a business management student at Utkal University working on AI-enabled and assistive technology.",
+       "canonical": "",
+       "ogImage": "",
+       "noindex": false
+      },
+      "blocks": [
+       {
+        "id": "blk_1ae09cce",
+        "type": "heading",
+        "hidden": false,
+        "text": "About Suraj",
+        "level": 1
+       },
+       {
+        "id": "blk_7858f125",
+        "type": "richtext",
+        "hidden": false,
+        "text": "I am a business management student at **Utkal University** in Bhubaneswar. My interests sit where business, technology and society meet: AI, computer science, philosophy and how tools change everyday work.\n\nRight now I am focused on **assistive technology in Odia** — software that lets blind and low-vision people read and write in their own language."
+       },
+       {
+        "id": "blk_d7a1d1c8",
+        "type": "timeline",
+        "hidden": false,
+        "heading": "Experience",
+        "items": [
+         {
+          "title": "Freelance web developer",
+          "org": "Remote",
+          "period": "Nov 2025 – Jun 2026",
+          "text": "Websites and small web tools for independent clients."
+         }
+        ]
+       },
+       {
+        "id": "blk_2a10098f",
+        "type": "timeline",
+        "hidden": false,
+        "heading": "Education",
+        "items": [
+         {
+          "title": "Bachelor of Business Administration (in progress)",
+          "org": "Utkal University, Bhubaneswar",
+          "period": "Ongoing",
+          "text": ""
+         }
+        ]
+       },
+       {
+        "id": "blk_b3cb2cc2",
+        "type": "linklist",
+        "hidden": false,
+        "heading": "Elsewhere",
+        "links": [
+         {
+          "label": "Website",
+          "href": "https://surajdhal.com"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "publishedVersionId": "ver_e54e0983",
+   "status": "published",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "pg_projects",
+   "slug": "projects",
+   "title": "Projects",
+   "template": "standard",
+   "draft": {
+    "title": "Projects",
+    "slug": "projects",
+    "seo": {
+     "title": "Projects by Suraj Dhal — Assistive Technology & AI Tools",
+     "description": "Explore assistive technology and AI-enabled software built by Suraj Dhal in Bhubaneswar, including DrushtiSathi and VaaniLekh.",
+     "canonical": "",
+     "ogImage": "",
+     "noindex": false
+    },
+    "blocks": [
+     {
+      "id": "blk_b1f67252",
+      "type": "heading",
+      "hidden": false,
+      "text": "Projects",
+      "level": 1
+     },
+     {
+      "id": "blk_1ffc8d4c",
+      "type": "richtext",
+      "hidden": false,
+      "text": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+     },
+     {
+      "id": "blk_39fab960",
+      "type": "projects",
+      "hidden": false,
+      "heading": "",
+      "limit": 12
+     }
+    ]
+   },
+   "versions": [
+    {
+     "id": "ver_29d7b8bd",
+     "at": "2026-10-12T16:17:04.564Z",
+     "by": "usr_owner",
+     "note": "Initial publish (seed)",
+     "snapshot": {
+      "title": "Projects",
+      "slug": "projects",
+      "seo": {
+       "title": "Projects by Suraj Dhal — Assistive Technology & AI Tools",
+       "description": "Explore assistive technology and AI-enabled software built by Suraj Dhal in Bhubaneswar, including DrushtiSathi and VaaniLekh.",
+       "canonical": "",
+       "ogImage": "",
+       "noindex": false
+      },
+      "blocks": [
+       {
+        "id": "blk_b1f67252",
+        "type": "heading",
+        "hidden": false,
+        "text": "Projects",
+        "level": 1
+       },
+       {
+        "id": "blk_1ffc8d4c",
+        "type": "richtext",
+        "hidden": false,
+        "text": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+       },
+       {
+        "id": "blk_39fab960",
+        "type": "projects",
+        "hidden": false,
+        "heading": "",
+        "limit": 12
+       }
+      ]
+     }
+    }
+   ],
+   "publishedVersionId": "ver_29d7b8bd",
+   "status": "published",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "pg_notes",
+   "slug": "notes",
+   "title": "Notes",
+   "template": "standard",
+   "draft": {
+    "title": "Notes",
+    "slug": "notes",
+    "seo": {
+     "title": "Notes — Suraj Dhal",
+     "description": "Short write-ups by Suraj Dhal on building assistive technology, AI tools and a personal website with a private vault.",
+     "canonical": "",
+     "ogImage": "",
+     "noindex": false
+    },
+    "blocks": [
+     {
+      "id": "blk_b8b4726b",
+      "type": "heading",
+      "hidden": false,
+      "text": "Notes",
+      "level": 1
+     },
+     {
+      "id": "blk_80a0d19a",
+      "type": "richtext",
+      "hidden": false,
+      "text": "Short write-ups on what I am building and learning."
+     },
+     {
+      "id": "blk_efcb4616",
+      "type": "articles",
+      "hidden": false,
+      "heading": ""
+     }
+    ]
+   },
+   "versions": [
+    {
+     "id": "ver_984ed17c",
+     "at": "2026-10-12T16:17:04.564Z",
+     "by": "usr_owner",
+     "note": "Initial publish (seed)",
+     "snapshot": {
+      "title": "Notes",
+      "slug": "notes",
+      "seo": {
+       "title": "Notes — Suraj Dhal",
+       "description": "Short write-ups by Suraj Dhal on building assistive technology, AI tools and a personal website with a private vault.",
+       "canonical": "",
+       "ogImage": "",
+       "noindex": false
+      },
+      "blocks": [
+       {
+        "id": "blk_b8b4726b",
+        "type": "heading",
+        "hidden": false,
+        "text": "Notes",
+        "level": 1
+       },
+       {
+        "id": "blk_80a0d19a",
+        "type": "richtext",
+        "hidden": false,
+        "text": "Short write-ups on what I am building and learning."
+       },
+       {
+        "id": "blk_efcb4616",
+        "type": "articles",
+        "hidden": false,
+        "heading": ""
+       }
+      ]
+     }
+    }
+   ],
+   "publishedVersionId": "ver_984ed17c",
+   "status": "published",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "pg_contact",
+   "slug": "contact",
+   "title": "Contact",
+   "template": "standard",
+   "draft": {
+    "title": "Contact",
+    "slug": "contact",
+    "seo": {
+     "title": "Contact Suraj Dhal",
+     "description": "How to contact Suraj Dhal about projects, collaboration or assistive technology in Odia.",
+     "canonical": "",
+     "ogImage": "",
+     "noindex": false
+    },
+    "blocks": [
+     {
+      "id": "blk_7f717250",
+      "type": "heading",
+      "hidden": false,
+      "text": "Contact",
+      "level": 1
+     },
+     {
+      "id": "blk_1f6f71e6",
+      "type": "richtext",
+      "hidden": false,
+      "text": "The best way to reach me is through the links below. I read everything, but I may take a few days to reply."
+     },
+     {
+      "id": "blk_64754417",
+      "type": "contact",
+      "hidden": false,
+      "heading": "Reach me",
+      "email": "",
+      "showForm": false,
+      "links": [
+       {
+        "label": "Website",
+        "href": "https://surajdhal.com"
+       }
+      ]
+     }
+    ]
+   },
+   "versions": [
+    {
+     "id": "ver_2bb3afb4",
+     "at": "2026-10-12T16:17:04.564Z",
+     "by": "usr_owner",
+     "note": "Initial publish (seed)",
+     "snapshot": {
+      "title": "Contact",
+      "slug": "contact",
+      "seo": {
+       "title": "Contact Suraj Dhal",
+       "description": "How to contact Suraj Dhal about projects, collaboration or assistive technology in Odia.",
+       "canonical": "",
+       "ogImage": "",
+       "noindex": false
+      },
+      "blocks": [
+       {
+        "id": "blk_7f717250",
+        "type": "heading",
+        "hidden": false,
+        "text": "Contact",
+        "level": 1
+       },
+       {
+        "id": "blk_1f6f71e6",
+        "type": "richtext",
+        "hidden": false,
+        "text": "The best way to reach me is through the links below. I read everything, but I may take a few days to reply."
+       },
+       {
+        "id": "blk_64754417",
+        "type": "contact",
+        "hidden": false,
+        "heading": "Reach me",
+        "email": "",
+        "showForm": false,
+        "links": [
+         {
+          "label": "Website",
+          "href": "https://surajdhal.com"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "publishedVersionId": "ver_2bb3afb4",
+   "status": "published",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z"
+  },
+  {
+   "id": "pg_note_vault",
+   "slug": "notes/building-a-private-vault",
+   "title": "Why my website has a private vault",
+   "template": "article",
+   "draft": {
+    "title": "Why my website has a private vault",
+    "slug": "notes/building-a-private-vault",
+    "seo": {
+     "title": "Why My Website Has a Private Vault — Suraj Dhal",
+     "description": "Why personal portfolios need strict privacy boundaries: separating private records, drafts and tasks from public website projections.",
+     "canonical": "",
+     "ogImage": "",
+     "noindex": false
+    },
+    "blocks": [
+     {
+      "id": "blk_9b4be83a",
+      "type": "heading",
+      "hidden": false,
+      "text": "Why my website has a private vault",
+      "level": 1
+     },
+     {
+      "id": "blk_ed1ff914",
+      "type": "richtext",
+      "hidden": false,
+      "text": "Most personal websites are a set of public pages. Mine also has a **private vault** behind a login: documents, marksheets, tasks and contacts live there, and the public pages are published from it.\n\nThe rule that makes this safe is simple: *nothing becomes public because it exists in the vault.* A project record can hold internal notes and a budget, but only the fields I mark as publishable — and only after I press publish — reach this site."
+     },
+     {
+      "id": "blk_f12e7162",
+      "type": "image",
+      "hidden": false,
+      "file": "file_cover_site",
+      "alt": "",
+      "caption": ""
+     },
+     {
+      "id": "blk_44b75aa7",
+      "type": "richtext",
+      "hidden": false,
+      "text": "## What I am still deciding\n\n- Which database and storage providers fit a ₹300–₹500 monthly budget\n- How long to keep old versions of pages\n- How collaborators should be able to help without seeing everything"
+     }
+    ]
+   },
+   "versions": [
+    {
+     "id": "ver_cc84f175",
+     "at": "2026-10-12T16:17:04.564Z",
+     "by": "usr_owner",
+     "note": "Initial publish (seed)",
+     "snapshot": {
+      "title": "Why my website has a private vault",
+      "slug": "notes/building-a-private-vault",
+      "seo": {
+       "title": "Why My Website Has a Private Vault — Suraj Dhal",
+       "description": "Why personal portfolios need strict privacy boundaries: separating private records, drafts and tasks from public website projections.",
+       "canonical": "",
+       "ogImage": "",
+       "noindex": false
+      },
+      "blocks": [
+       {
+        "id": "blk_9b4be83a",
+        "type": "heading",
+        "hidden": false,
+        "text": "Why my website has a private vault",
+        "level": 1
+       },
+       {
+        "id": "blk_ed1ff914",
+        "type": "richtext",
+        "hidden": false,
+        "text": "Most personal websites are a set of public pages. Mine also has a **private vault** behind a login: documents, marksheets, tasks and contacts live there, and the public pages are published from it.\n\nThe rule that makes this safe is simple: *nothing becomes public because it exists in the vault.* A project record can hold internal notes and a budget, but only the fields I mark as publishable — and only after I press publish — reach this site."
+       },
+       {
+        "id": "blk_f12e7162",
+        "type": "image",
+        "hidden": false,
+        "file": "file_cover_site",
+        "alt": "",
+        "caption": ""
+       },
+       {
+        "id": "blk_44b75aa7",
+        "type": "richtext",
+        "hidden": false,
+        "text": "## What I am still deciding\n\n- Which database and storage providers fit a ₹300–₹500 monthly budget\n- How long to keep old versions of pages\n- How collaborators should be able to help without seeing everything"
+       }
+      ]
+     }
+    }
+   ],
+   "publishedVersionId": "ver_cc84f175",
+   "status": "published",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z",
+   "meta": {
+    "author": "Suraj Dhal",
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "id": "pg_note_draft",
+   "slug": "notes/answer-engines-for-personal-sites",
+   "title": "Draft: answer engines and personal sites",
+   "template": "article",
+   "draft": {
+    "title": "Draft: answer engines and personal sites",
+    "slug": "notes/answer-engines-for-personal-sites",
+    "seo": {
+     "title": "Answer engines and personal sites",
+     "description": "",
+     "canonical": "",
+     "ogImage": "",
+     "noindex": false
+    },
+    "blocks": [
+     {
+      "id": "blk_e9190a56",
+      "type": "heading",
+      "hidden": false,
+      "text": "Answer engines and personal sites",
+      "level": 1
+     },
+     {
+      "id": "blk_e0c615f5",
+      "type": "richtext",
+      "hidden": false,
+      "text": "DRAFT — notes on what AEO and GEO mean for a small personal website. This page has never been published, so visitors and search engines cannot see it."
+     }
+    ]
+   },
+   "versions": [],
+   "publishedVersionId": null,
+   "status": "draft",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "updatedAt": "2026-10-12T16:17:04.564Z",
+   "meta": {
+    "author": "Suraj Dhal",
+    "date": "2026-10-12"
+   }
+  },
+  {
+   "id": "pg_c5699478e3",
+   "slug": "guestbook",
+   "title": "Guestbook",
+   "template": "standard",
+   "draft": {
+    "title": "Guestbook",
+    "slug": "guestbook",
+    "seo": {
+     "title": "",
+     "description": "",
+     "canonical": "",
+     "ogImage": "",
+     "noindex": false
+    },
+    "blocks": [
+     {
+      "id": "blk_ec22a17eac",
+      "type": "heading",
+      "text": "Guestbook",
+      "level": 1,
+      "hidden": false
+     },
+     {
+      "id": "blk_66d259b3ea",
+      "type": "richtext",
+      "text": "Write here…",
+      "hidden": false
+     }
+    ]
+   },
+   "versions": [],
+   "publishedVersionId": null,
+   "status": "draft",
+   "createdAt": "2026-10-15T14:12:36.413Z",
+   "updatedAt": "2026-10-15T17:11:55.122Z",
+   "meta": {},
+   "updatedBy": "usr_owner"
+  },
+  {
+   "id": "pg_91a9811c78",
+   "slug": "notes/surajdhal",
+   "title": "surajdhal",
+   "template": "article",
+   "draft": {
+    "title": "surajdhal",
+    "slug": "notes/surajdhal",
+    "seo": {
+     "title": "",
+     "description": "",
+     "canonical": "",
+     "ogImage": "",
+     "noindex": false
+    },
+    "blocks": [
+     {
+      "id": "blk_0efc70f2ce",
+      "type": "heading",
+      "text": "surajdhal",
+      "level": 1,
+      "hidden": false
+     },
+     {
+      "id": "blk_4d67bf2b88",
+      "type": "richtext",
+      "text": "Write here…",
+      "hidden": false
+     }
+    ]
+   },
+   "versions": [],
+   "publishedVersionId": null,
+   "status": "draft",
+   "createdAt": "2026-10-20T14:30:33.940Z",
+   "updatedAt": "2026-10-20T14:30:33.940Z",
+   "meta": {
+    "author": "Suraj Dhal",
+    "date": "2026-10-20"
+   }
+  },
+  {
+   "id": "pg_90b45864c5",
+   "slug": "thinking",
+   "title": "Thinking",
+   "template": "standard",
+   "draft": {
+    "title": "Thinking",
+    "slug": "thinking",
+    "seo": {
+     "title": "thinking-by-suraj-dhal",
+     "description": "",
+     "canonical": "",
+     "ogImage": "",
+     "noindex": false
+    },
+    "blocks": [
+     {
+      "id": "blk_aeb5242fbc",
+      "type": "richtext",
+      "text": "Write here…",
+      "hidden": true
+     },
+     {
+      "id": "blk_1d56e8a8ad",
+      "type": "heading",
+      "text": "Thinking",
+      "level": "1",
+      "hidden": false
+     }
+    ]
+   },
+   "versions": [],
+   "publishedVersionId": null,
+   "status": "draft",
+   "createdAt": "2026-10-20T14:31:16.057Z",
+   "updatedAt": "2026-10-20T14:33:15.482Z",
+   "meta": {},
+   "updatedBy": "usr_owner"
+  }
+ ],
+ "site": {
+  "draft": {
+   "title": "Suraj Dhal",
+   "tagline": "Business, AI and accessible technology — from Bhubaneswar",
+   "canonicalDomain": "https://surajdhal.com",
+   "canonicalVerified": false,
+   "timezone": "Asia/Kolkata",
+   "language": "en-IN",
+   "theme": {
+    "preset": "dawn",
+    "brand": "#E0892B",
+    "font": "modern",
+    "width": "wide",
+    "spacing": "comfortable",
+    "buttons": "solid",
+    "motion": "subtle"
+   },
+   "nav": [
+    {
+     "label": "Home",
+     "href": "/"
+    },
+    {
+     "label": "About",
+     "href": "/about"
+    },
+    {
+     "label": "Projects",
+     "href": "/projects"
+    },
+    {
+     "label": "Notes",
+     "href": "/notes"
+    },
+    {
+     "label": "Contact",
+     "href": "/contact"
+    },
+    {
+     "label": "Home",
+     "href": "/Guest book"
+    }
+   ],
+   "footer": {
+    "text": "© Suraj Dhal · Bhubaneswar, India",
+    "links": [
+     {
+      "label": "Sitemap",
+      "href": "/sitemap.xml"
+     }
+    ]
+   },
+   "person": {
+    "name": "Suraj Dhal",
+    "jobTitle": "Business management student",
+    "location": "Bhubaneswar, Odisha, India",
+    "sameAs": []
+   },
+   "socialImage": "file_cover_site"
+  },
+  "published": {
+   "title": "Suraj Dhal",
+   "tagline": "Business, AI and accessible technology — from Bhubaneswar",
+   "canonicalDomain": "https://surajdhal.com",
+   "canonicalVerified": false,
+   "timezone": "Asia/Kolkata",
+   "language": "en-IN",
+   "theme": {
+    "preset": "dawn",
+    "brand": "#E0892B",
+    "font": "editorial",
+    "width": "regular",
+    "spacing": "comfortable",
+    "buttons": "solid",
+    "motion": "expressive"
+   },
+   "nav": [
+    {
+     "label": "Home",
+     "href": "/"
+    },
+    {
+     "label": "About",
+     "href": "/about"
+    },
+    {
+     "label": "Projects",
+     "href": "/projects"
+    },
+    {
+     "label": "Notes",
+     "href": "/notes"
+    },
+    {
+     "label": "Contact",
+     "href": "/contact"
+    }
+   ],
+   "footer": {
+    "text": "© Suraj Dhal · Bhubaneswar, India",
+    "links": [
+     {
+      "label": "Sitemap",
+      "href": "/sitemap.xml"
+     }
+    ]
+   },
+   "person": {
+    "name": "Suraj Dhal",
+    "jobTitle": "Business management student",
+    "location": "Bhubaneswar, Odisha, India",
+    "sameAs": []
+   },
+   "socialImage": "file_cover_site"
+  },
+  "versions": [
+   {
+    "id": "sv_seed",
+    "at": "2026-10-12T16:17:04.564Z",
+    "by": "usr_owner",
+    "note": "Initial publish (seed)",
+    "snapshot": {
+     "title": "Suraj Dhal",
+     "tagline": "Business, AI and accessible technology — from Bhubaneswar",
+     "canonicalDomain": "https://surajdhal.com",
+     "canonicalVerified": false,
+     "timezone": "Asia/Kolkata",
+     "language": "en-IN",
+     "theme": {
+      "preset": "paper",
+      "brand": "#b4441b",
+      "font": "editorial",
+      "width": "regular",
+      "spacing": "comfortable",
+      "buttons": "solid"
+     },
+     "nav": [
+      {
+       "label": "Home",
+       "href": "/"
+      },
+      {
+       "label": "About",
+       "href": "/about"
+      },
+      {
+       "label": "Projects",
+       "href": "/projects"
+      },
+      {
+       "label": "Notes",
+       "href": "/notes"
+      },
+      {
+       "label": "Contact",
+       "href": "/contact"
+      }
+     ],
+     "footer": {
+      "text": "© Suraj Dhal · Bhubaneswar, India",
+      "links": [
+       {
+        "label": "Sitemap",
+        "href": "/sitemap.xml"
+       }
+      ]
+     },
+     "person": {
+      "name": "Suraj Dhal",
+      "jobTitle": "Business management student",
+      "location": "Bhubaneswar, Odisha, India",
+      "sameAs": []
+     },
+     "socialImage": "file_cover_site"
+    }
+   }
+  ]
+ },
+ "jobs": [
+  {
+   "id": "job_rem_rec_t_1",
+   "type": "reminder",
+   "name": "Reminder: Finalize STPI pitch deck",
+   "runAt": "2026-10-12T16:19:04.624Z",
+   "recurrence": null,
+   "enabled": false,
+   "payload": {
+    "recordId": "rec_t_1",
+    "userId": "usr_owner",
+    "channels": [
+     "inapp",
+     "email"
+    ]
+   },
+   "attempts": 0,
+   "status": "completed",
+   "lastRunAt": "2026-10-12T16:19:04.653Z",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "lastError": null
+  },
+  {
+   "id": "job_weekly_review",
+   "type": "reminder",
+   "name": "Weekly: review visibility report",
+   "runAt": "2026-10-26T16:18:04.624Z",
+   "recurrence": "weekly",
+   "enabled": true,
+   "payload": {
+    "userId": "usr_owner",
+    "title": "Weekly visibility review",
+    "body": "Open Visibility → Audit and review new findings.",
+    "channels": [
+     "inapp"
+    ]
+   },
+   "attempts": 0,
+   "status": "scheduled",
+   "lastRunAt": "2026-10-20T14:19:18.208Z",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "lastError": null
+  },
+  {
+   "id": "job_flaky_email",
+   "type": "reminder",
+   "name": "Demo: email provider fails once, then retries",
+   "runAt": "2026-10-12T16:18:04.624Z",
+   "recurrence": null,
+   "enabled": false,
+   "payload": {
+    "userId": "usr_owner",
+    "title": "Retry demo",
+    "body": "This reminder failed once (simulated email outage) and succeeded on retry without sending twice.",
+    "channels": [
+     "inapp",
+     "email"
+    ],
+    "simulateFailures": 1
+   },
+   "attempts": 0,
+   "status": "completed",
+   "lastRunAt": "2026-10-12T16:18:19.645Z",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "lastError": null,
+   "retryAt": "2026-10-12T16:18:14.646Z"
+  },
+  {
+   "id": "job_daily_audit",
+   "type": "visibility_audit",
+   "name": "Daily: visibility technical check",
+   "runAt": "2026-10-22T16:20:04.624Z",
+   "recurrence": "daily",
+   "enabled": true,
+   "payload": {},
+   "attempts": 0,
+   "status": "scheduled",
+   "lastRunAt": "2026-10-21T16:20:06.890Z",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "lastError": null
+  },
+  {
+   "id": "job_daily_backup",
+   "type": "backup",
+   "name": "Daily: backup database + files",
+   "runAt": "2026-10-22T16:21:04.624Z",
+   "recurrence": "daily",
+   "enabled": true,
+   "payload": {},
+   "attempts": 0,
+   "status": "scheduled",
+   "lastRunAt": "2026-10-21T16:21:06.902Z",
+   "createdAt": "2026-10-12T16:17:04.564Z",
+   "lastError": null
+  }
+ ],
+ "jobRuns": [
+  {
+   "id": "run_cc060416",
+   "jobId": "job_daily_backup",
+   "jobName": "Daily: backup database + files",
+   "runKey": "job_daily_backup@2026-10-21T16:21:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-21T16:21:06.902Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "bk_2026-10-21T16-21-06-902Z: 6 files, 0 new blobs, verified",
+   "finishedAt": "2026-10-21T16:21:06.915Z"
+  },
+  {
+   "id": "run_5352e62a",
+   "jobId": "job_daily_audit",
+   "jobName": "Daily: visibility technical check",
+   "runKey": "job_daily_audit@2026-10-21T16:20:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-21T16:20:06.890Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "6 findings (0 critical)",
+   "finishedAt": "2026-10-21T16:20:06.938Z"
+  },
+  {
+   "id": "run_d16db80f",
+   "jobId": "job_daily_backup",
+   "jobName": "Daily: backup database + files",
+   "runKey": "job_daily_backup@2026-10-20T16:21:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-20T16:21:09.479Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "bk_2026-10-20T16-21-09-480Z: 6 files, 0 new blobs, verified",
+   "finishedAt": "2026-10-20T16:21:09.489Z"
+  },
+  {
+   "id": "run_aaa6a6c5",
+   "jobId": "job_daily_audit",
+   "jobName": "Daily: visibility technical check",
+   "runKey": "job_daily_audit@2026-10-20T16:20:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-20T16:20:09.468Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "13 findings (0 critical)",
+   "finishedAt": "2026-10-20T16:20:09.550Z"
+  },
+  {
+   "id": "run_ea59e1e0",
+   "jobId": "job_daily_backup",
+   "jobName": "Daily: backup database + files",
+   "runKey": "job_daily_backup@2026-10-19T16:21:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-20T14:19:18.298Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "bk_2026-10-20T14-19-18-298Z: 6 files, 0 new blobs, verified",
+   "finishedAt": "2026-10-20T14:19:18.304Z"
+  },
+  {
+   "id": "run_de3813f0",
+   "jobId": "job_daily_audit",
+   "jobName": "Daily: visibility technical check",
+   "runKey": "job_daily_audit@2026-10-19T16:20:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-20T14:19:18.211Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "13 findings (0 critical)",
+   "finishedAt": "2026-10-20T14:19:18.298Z"
+  },
+  {
+   "id": "run_59e186de",
+   "jobId": "job_weekly_review",
+   "jobName": "Weekly: review visibility report",
+   "runKey": "job_weekly_review@2026-10-19T16:18:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-20T14:19:18.208Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "delivered",
+   "finishedAt": "2026-10-20T14:19:18.211Z"
+  },
+  {
+   "id": "run_18d69396",
+   "jobId": "job_daily_backup",
+   "jobName": "Daily: backup database + files",
+   "runKey": "job_daily_backup@2026-10-18T16:21:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-18T16:28:02.044Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "bk_2026-10-18T16-28-02-044Z: 6 files, 0 new blobs, verified",
+   "finishedAt": "2026-10-18T16:28:02.052Z"
+  },
+  {
+   "id": "run_e5a9f707",
+   "jobId": "job_daily_audit",
+   "jobName": "Daily: visibility technical check",
+   "runKey": "job_daily_audit@2026-10-18T16:20:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-18T16:28:01.980Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "13 findings (0 critical)",
+   "finishedAt": "2026-10-18T16:28:02.044Z"
+  },
+  {
+   "id": "run_96dbdd25",
+   "jobId": "job_daily_backup",
+   "jobName": "Daily: backup database + files",
+   "runKey": "job_daily_backup@2026-10-17T16:21:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-17T16:21:09.386Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "bk_2026-10-17T16-21-09-386Z: 6 files, 0 new blobs, verified",
+   "finishedAt": "2026-10-17T16:21:09.397Z"
+  },
+  {
+   "id": "run_64113f0e",
+   "jobId": "job_daily_audit",
+   "jobName": "Daily: visibility technical check",
+   "runKey": "job_daily_audit@2026-10-17T16:20:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-17T16:20:09.368Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "13 findings (0 critical)",
+   "finishedAt": "2026-10-17T16:20:09.441Z"
+  },
+  {
+   "id": "run_c9852297",
+   "jobId": "job_daily_backup",
+   "jobName": "Daily: backup database + files",
+   "runKey": "job_daily_backup@2026-10-16T16:21:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-16T16:24:36.476Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "bk_2026-10-16T16-24-36-476Z: 6 files, 0 new blobs, verified",
+   "finishedAt": "2026-10-16T16:24:36.482Z"
+  },
+  {
+   "id": "run_136680b6",
+   "jobId": "job_daily_audit",
+   "jobName": "Daily: visibility technical check",
+   "runKey": "job_daily_audit@2026-10-16T16:20:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-16T16:24:36.399Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "13 findings (0 critical)",
+   "finishedAt": "2026-10-16T16:24:36.475Z"
+  },
+  {
+   "id": "run_edc830eb",
+   "jobId": "job_daily_backup",
+   "jobName": "Daily: backup database + files",
+   "runKey": "job_daily_backup@2026-10-15T16:21:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-15T16:21:08.728Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "bk_2026-10-15T16-21-08-728Z: 6 files, 0 new blobs, verified",
+   "finishedAt": "2026-10-15T16:21:08.739Z"
+  },
+  {
+   "id": "run_aca86ae4",
+   "jobId": "job_daily_audit",
+   "jobName": "Daily: visibility technical check",
+   "runKey": "job_daily_audit@2026-10-15T16:20:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-15T16:20:08.725Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "13 findings (0 critical)",
+   "finishedAt": "2026-10-15T16:20:08.786Z"
+  },
+  {
+   "id": "run_ed8866a0",
+   "jobId": "job_daily_backup",
+   "jobName": "Daily: backup database + files",
+   "runKey": "job_daily_backup@2026-10-14T16:21:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-15T14:03:55.918Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "bk_2026-10-15T14-03-55-918Z: 6 files, 0 new blobs, verified",
+   "finishedAt": "2026-10-15T14:03:55.922Z"
+  },
+  {
+   "id": "run_c512f0cd",
+   "jobId": "job_daily_audit",
+   "jobName": "Daily: visibility technical check",
+   "runKey": "job_daily_audit@2026-10-14T16:20:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-15T14:03:55.812Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "13 findings (0 critical)",
+   "finishedAt": "2026-10-15T14:03:55.918Z"
+  },
+  {
+   "id": "run_5e37a48c",
+   "jobId": "job_daily_backup",
+   "jobName": "Daily: backup database + files",
+   "runKey": "job_daily_backup@2026-10-13T16:21:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-13T16:25:08.676Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "bk_2026-10-13T16-25-08-676Z: 6 files, 3 new blobs, verified",
+   "finishedAt": "2026-10-13T16:25:08.681Z"
+  },
+  {
+   "id": "run_6519047f",
+   "jobId": "job_daily_audit",
+   "jobName": "Daily: visibility technical check",
+   "runKey": "job_daily_audit@2026-10-13T16:20:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-13T16:25:08.559Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "13 findings (0 critical)",
+   "finishedAt": "2026-10-13T16:25:08.676Z"
+  },
+  {
+   "id": "run_7026b3c7",
+   "jobId": "job_daily_backup",
+   "jobName": "Daily: backup database + files",
+   "runKey": "job_daily_backup@2026-10-12T16:21:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-12T16:21:04.673Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "bk_2026-10-12T16-21-04-674Z: 6 files, 6 new blobs, verified",
+   "finishedAt": "2026-10-12T16:21:04.686Z"
+  },
+  {
+   "id": "run_235e7ec6",
+   "jobId": "job_daily_audit",
+   "jobName": "Daily: visibility technical check",
+   "runKey": "job_daily_audit@2026-10-12T16:20:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-12T16:20:04.661Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "13 findings (0 critical)",
+   "finishedAt": "2026-10-12T16:20:04.753Z"
+  },
+  {
+   "id": "run_39c41d83",
+   "jobId": "job_rem_rec_t_1",
+   "jobName": "Reminder: Finalize STPI pitch deck",
+   "runKey": "job_rem_rec_t_1@2026-10-12T16:19:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-12T16:19:04.653Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "delivered",
+   "finishedAt": "2026-10-12T16:19:04.657Z"
+  },
+  {
+   "id": "run_9fc46c00",
+   "jobId": "job_flaky_email",
+   "jobName": "Demo: email provider fails once, then retries",
+   "runKey": "job_flaky_email@2026-10-12T16:18:04.624Z",
+   "attempt": 2,
+   "startedAt": "2026-10-12T16:18:19.645Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "delivered",
+   "finishedAt": "2026-10-12T16:18:19.646Z"
+  },
+  {
+   "id": "run_cce36cf0",
+   "jobId": "job_flaky_email",
+   "jobName": "Demo: email provider fails once, then retries",
+   "runKey": "job_flaky_email@2026-10-12T16:18:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-12T16:18:04.645Z",
+   "manual": false,
+   "outcome": "failed",
+   "message": "Email provider returned 503 (simulated)",
+   "finishedAt": "2026-10-12T16:18:04.646Z"
+  },
+  {
+   "id": "run_f3fb3833",
+   "jobId": "job_weekly_review",
+   "jobName": "Weekly: review visibility report",
+   "runKey": "job_weekly_review@2026-10-12T16:18:04.624Z",
+   "attempt": 1,
+   "startedAt": "2026-10-12T16:18:04.642Z",
+   "manual": false,
+   "outcome": "success",
+   "message": "delivered",
+   "finishedAt": "2026-10-12T16:18:04.645Z"
+  }
+ ],
+ "notifications": [
+  {
+   "id": "ntf_030e82fd",
+   "userId": "usr_owner",
+   "title": "Weekly visibility review",
+   "body": "Open Visibility → Audit and review new findings.",
+   "at": "2026-10-20T14:19:18.211Z",
+   "read": false,
+   "runKey": "job_weekly_review@2026-10-19T16:18:04.624Z"
+  },
+  {
+   "id": "ntf_14bad4f5",
+   "userId": "usr_owner",
+   "title": "Reminder: Finalize STPI pitch deck",
+   "body": "Due 2026-10-17 · status Doing",
+   "at": "2026-10-12T16:19:04.654Z",
+   "read": false,
+   "runKey": "job_rem_rec_t_1@2026-10-12T16:19:04.624Z"
+  },
+  {
+   "id": "ntf_e9706340",
+   "userId": "usr_owner",
+   "title": "Retry demo",
+   "body": "This reminder failed once (simulated email outage) and succeeded on retry without sending twice.",
+   "at": "2026-10-12T16:18:04.645Z",
+   "read": false,
+   "runKey": "job_flaky_email@2026-10-12T16:18:04.624Z"
+  },
+  {
+   "id": "ntf_ffb1bbbe",
+   "userId": "usr_owner",
+   "title": "Weekly visibility review",
+   "body": "Open Visibility → Audit and review new findings.",
+   "at": "2026-10-12T16:18:04.645Z",
+   "read": false,
+   "runKey": "job_weekly_review@2026-10-12T16:18:04.624Z"
+  },
+  {
+   "id": "ntf_welcome",
+   "userId": "usr_owner",
+   "title": "Welcome to your vault",
+   "body": "This is a local prototype. Start with \"How it works\" in the sidebar.",
+   "at": "2026-10-12T16:17:04.564Z",
+   "read": false
+  }
+ ],
+ "outbox": [
+  {
+   "id": "eml_57b10fb9",
+   "to": "owner@vault.local",
+   "subject": "Reminder: Finalize STPI pitch deck",
+   "at": "2026-10-12T16:19:04.654Z",
+   "status": "sent",
+   "runKey": "job_rem_rec_t_1@2026-10-12T16:19:04.624Z"
+  },
+  {
+   "id": "eml_3fc4bfff",
+   "to": "owner@vault.local",
+   "subject": "Retry demo",
+   "at": "2026-10-12T16:18:19.645Z",
+   "status": "sent",
+   "runKey": "job_flaky_email@2026-10-12T16:18:04.624Z"
+  },
+  {
+   "id": "eml_fe4e0dfb",
+   "to": "owner@vault.local",
+   "subject": "Retry demo",
+   "at": "2026-10-12T16:18:04.645Z",
+   "status": "failed",
+   "error": "Simulated provider outage (503)",
+   "runKey": "job_flaky_email@2026-10-12T16:18:04.624Z"
+  }
+ ],
+ "activity": [
+  {
+   "id": "act_ea9048c7",
+   "at": "2026-10-21T16:03:47.111Z",
+   "actor": "usr_owner",
+   "action": "security.selftest",
+   "target": "22/22 passed",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_3e81242a",
+   "at": "2026-10-21T16:03:47.020Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_a0747183",
+   "at": "2026-10-21T15:43:44.917Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_1d8da500",
+   "at": "2026-10-21T15:15:47.488Z",
+   "actor": "usr_owner",
+   "action": "agent.audit.requested",
+   "target": "aud_a79e1f18",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_d41302c4",
+   "at": "2026-10-21T15:15:47.488Z",
+   "actor": "visibility-agent",
+   "action": "agent.audit",
+   "target": "6 findings",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_533c60bb",
+   "at": "2026-10-21T15:15:47.443Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_ed335635",
+   "at": "2026-10-21T15:15:36.861Z",
+   "actor": "usr_owner",
+   "action": "agent.audit.requested",
+   "target": "aud_4ae14e8a",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_7f69f341",
+   "at": "2026-10-21T15:15:36.861Z",
+   "actor": "visibility-agent",
+   "action": "agent.audit",
+   "target": "6 findings",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_ac9cb9bc",
+   "at": "2026-10-21T15:15:36.814Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_0be7c5eb",
+   "at": "2026-10-21T15:15:20.037Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_8af2d7e3",
+   "at": "2026-10-21T15:15:13.656Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_f976d266",
+   "at": "2026-10-21T15:14:59.941Z",
+   "actor": "usr_owner",
+   "action": "security.selftest",
+   "target": "22/22 passed",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_d2c8342d",
+   "at": "2026-10-21T15:14:59.896Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_89d7fcd0",
+   "at": "2026-10-21T15:14:47.289Z",
+   "actor": "usr_owner",
+   "action": "security.selftest",
+   "target": "22/22 passed",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_a0416b45",
+   "at": "2026-10-21T15:14:47.241Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_8b6575b0",
+   "at": "2026-10-21T15:14:38.003Z",
+   "actor": "usr_owner",
+   "action": "security.selftest",
+   "target": "22/22 passed",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_e15b7aa0",
+   "at": "2026-10-21T15:14:37.951Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_5c4a2f7a",
+   "at": "2026-10-21T15:14:29.745Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_ba3200e9",
+   "at": "2026-10-21T15:11:01.074Z",
+   "actor": "usr_owner",
+   "action": "security.selftest",
+   "target": "22/22 passed",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_b2a4b1e0",
+   "at": "2026-10-21T15:11:01.008Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_47c0089c",
+   "at": "2026-10-21T15:01:42.660Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_1592f869",
+   "at": "2026-10-21T15:01:33.670Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_32fc2a31",
+   "at": "2026-10-21T15:01:20.935Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_628c2c92",
+   "at": "2026-10-21T14:57:12.101Z",
+   "actor": "usr_owner",
+   "action": "security.selftest",
+   "target": "22/22 passed",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_fbcc20e4",
+   "at": "2026-10-21T14:57:12.038Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_a2e555c3",
+   "at": "2026-10-20T21:25:30.818Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_e75e6d80",
+   "at": "2026-10-20T21:24:58.361Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_a93b1818",
+   "at": "2026-10-20T21:24:58.177Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_70cd77e8",
+   "at": "2026-10-20T21:24:57.980Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_eb6979dc",
+   "at": "2026-10-20T21:24:57.782Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_d51af218",
+   "at": "2026-10-20T21:24:57.562Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_e40a7692",
+   "at": "2026-10-20T21:24:57.347Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_36be5b27",
+   "at": "2026-10-20T21:24:55.902Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_72216cd9",
+   "at": "2026-10-20T21:24:31.565Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_626f14e9",
+   "at": "2026-10-20T21:24:26.747Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_8c9d1257",
+   "at": "2026-10-20T21:24:24.955Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_ae6b0f97",
+   "at": "2026-10-20T15:34:52.819Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_88c82f72",
+   "at": "2026-10-20T14:31:16.057Z",
+   "actor": "usr_owner",
+   "action": "cms.page.create",
+   "target": "Thinking",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_ea6fa305",
+   "at": "2026-10-20T14:30:33.940Z",
+   "actor": "usr_owner",
+   "action": "cms.page.create",
+   "target": "surajdhal",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_a82a8c8b",
+   "at": "2026-10-20T14:30:19.532Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_b8f50295",
+   "at": "2026-10-20T14:29:16.920Z",
+   "actor": "usr_editor",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_9442b64a",
+   "at": "2026-10-15T14:12:36.413Z",
+   "actor": "usr_owner",
+   "action": "cms.page.create",
+   "target": "Guestbook",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_a12c6288",
+   "at": "2026-10-15T14:07:31.932Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_f11108e7",
+   "at": "2026-10-15T14:06:29.311Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_dba7548a",
+   "at": "2026-10-15T14:05:51.992Z",
+   "actor": "owner@vault.local",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_4df099d5",
+   "at": "2026-10-12T22:10:32.935Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_migrate_v2",
+   "at": "2026-10-12T22:07:57.496Z",
+   "actor": "system",
+   "action": "migration.design_v2",
+   "target": "theme + seeded covers",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_a7deb8a6",
+   "at": "2026-10-12T16:19:57.761Z",
+   "actor": "usr_owner",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "ok"
+  },
+  {
+   "id": "act_3c5c3545",
+   "at": "2026-10-12T16:18:45.891Z",
+   "actor": "surajbbsr2007@gmail.com",
+   "action": "auth.login",
+   "target": "vault",
+   "outcome": "failed"
+  },
+  {
+   "id": "act_seed",
+   "at": "2026-10-12T16:17:04.564Z",
+   "actor": "system",
+   "action": "workspace.seeded",
+   "target": "workspace",
+   "outcome": "ok"
+  }
+ ],
+ "seo": {
+  "audits": [
+   {
+    "id": "aud_f238b80c",
+    "at": "2026-10-21T16:20:06.892Z",
+    "finishedAt": "2026-10-21T16:20:06.938Z",
+    "actor": "scheduler",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 20,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-21T16:20:06.892Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-21T16:20:06.892Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-21T16:20:06.892Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-21T16:20:06.892Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-21T16:20:06.892Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~95 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-21T16:20:06.892Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~38 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_a79e1f18",
+    "at": "2026-10-21T15:15:47.457Z",
+    "finishedAt": "2026-10-21T15:15:47.488Z",
+    "actor": "visibility-agent",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 20,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:47.457Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:47.457Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:47.457Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:47.457Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:47.457Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~95 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:47.457Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~38 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_4ae14e8a",
+    "at": "2026-10-21T15:15:36.829Z",
+    "finishedAt": "2026-10-21T15:15:36.861Z",
+    "actor": "visibility-agent",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 20,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:36.829Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:36.829Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:36.829Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:36.829Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:36.829Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~95 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-21T15:15:36.829Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~38 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [
+     {
+      "id": "fnd_3554c1ded9",
+      "status": "resolved",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/projects",
+      "evidence": [
+       "<title> = \"Projects\" (8 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "title",
+       "value": "Projects — Suraj Dhal"
+      },
+      "resolvedAt": "2026-10-21T15:15:36.829Z"
+     },
+     {
+      "id": "fnd_532995f46b",
+      "status": "resolved",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/projects",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "description",
+       "value": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+      },
+      "resolvedAt": "2026-10-21T15:15:36.829Z"
+     },
+     {
+      "id": "fnd_8e8ab822d7",
+      "status": "resolved",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<title> = \"Private vault\" (13 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "title",
+       "value": "Why my website has a private vault — Suraj Dhal"
+      },
+      "resolvedAt": "2026-10-21T15:15:36.829Z"
+     },
+     {
+      "id": "fnd_de6846bf77",
+      "status": "resolved",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "description",
+       "value": "Most personal websites are a set of public pages. Mine also has a private vault behind a login: documents, marksheets, tasks and contacts live there, and…"
+      },
+      "resolvedAt": "2026-10-21T15:15:36.829Z"
+     },
+     {
+      "id": "fnd_9b3fb1ff3f",
+      "status": "resolved",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      },
+      "resolvedAt": "2026-10-21T15:15:36.829Z"
+     },
+     {
+      "id": "fnd_b20356d747",
+      "status": "resolved",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/projects",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      },
+      "resolvedAt": "2026-10-21T15:15:36.829Z"
+     },
+     {
+      "id": "fnd_5f3a61d888",
+      "status": "resolved",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "block",
+       "pageId": "pg_note_vault",
+       "blockId": "blk_f12e7162",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      },
+      "resolvedAt": "2026-10-21T15:15:36.829Z"
+     }
+    ],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_ead442be",
+    "at": "2026-10-20T16:20:09.473Z",
+    "finishedAt": "2026-10-20T16:20:09.550Z",
+    "actor": "scheduler",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 19,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_3554c1ded9",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/projects",
+      "evidence": [
+       "<title> = \"Projects\" (8 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "title",
+       "value": "Projects — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_532995f46b",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/projects",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "description",
+       "value": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+      }
+     },
+     {
+      "id": "fnd_8e8ab822d7",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<title> = \"Private vault\" (13 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "title",
+       "value": "Why my website has a private vault — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_de6846bf77",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "description",
+       "value": "Most personal websites are a set of public pages. Mine also has a private vault behind a login: documents, marksheets, tasks and contacts live there, and…"
+      }
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9b3fb1ff3f",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b20356d747",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/projects",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_5f3a61d888",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "block",
+       "pageId": "pg_note_vault",
+       "blockId": "blk_f12e7162",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~91 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-20T16:20:09.473Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~52 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_83459edf",
+    "at": "2026-10-20T14:19:18.212Z",
+    "finishedAt": "2026-10-20T14:19:18.298Z",
+    "actor": "scheduler",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 17,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_3554c1ded9",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/projects",
+      "evidence": [
+       "<title> = \"Projects\" (8 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "title",
+       "value": "Projects — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_532995f46b",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/projects",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "description",
+       "value": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+      }
+     },
+     {
+      "id": "fnd_8e8ab822d7",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<title> = \"Private vault\" (13 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "title",
+       "value": "Why my website has a private vault — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_de6846bf77",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "description",
+       "value": "Most personal websites are a set of public pages. Mine also has a private vault behind a login: documents, marksheets, tasks and contacts live there, and…"
+      }
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9b3fb1ff3f",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b20356d747",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/projects",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_5f3a61d888",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "block",
+       "pageId": "pg_note_vault",
+       "blockId": "blk_f12e7162",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~91 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-20T14:19:18.212Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~52 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_d5eb87fd",
+    "at": "2026-10-18T16:28:01.980Z",
+    "finishedAt": "2026-10-18T16:28:02.044Z",
+    "actor": "scheduler",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 17,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_3554c1ded9",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/projects",
+      "evidence": [
+       "<title> = \"Projects\" (8 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "title",
+       "value": "Projects — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_532995f46b",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/projects",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "description",
+       "value": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+      }
+     },
+     {
+      "id": "fnd_8e8ab822d7",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<title> = \"Private vault\" (13 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "title",
+       "value": "Why my website has a private vault — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_de6846bf77",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "description",
+       "value": "Most personal websites are a set of public pages. Mine also has a private vault behind a login: documents, marksheets, tasks and contacts live there, and…"
+      }
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9b3fb1ff3f",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b20356d747",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/projects",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_5f3a61d888",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "block",
+       "pageId": "pg_note_vault",
+       "blockId": "blk_f12e7162",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~91 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-18T16:28:01.980Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~52 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_84840dfb",
+    "at": "2026-10-17T16:20:09.369Z",
+    "finishedAt": "2026-10-17T16:20:09.441Z",
+    "actor": "scheduler",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 17,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_3554c1ded9",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/projects",
+      "evidence": [
+       "<title> = \"Projects\" (8 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "title",
+       "value": "Projects — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_532995f46b",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/projects",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "description",
+       "value": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+      }
+     },
+     {
+      "id": "fnd_8e8ab822d7",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<title> = \"Private vault\" (13 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "title",
+       "value": "Why my website has a private vault — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_de6846bf77",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "description",
+       "value": "Most personal websites are a set of public pages. Mine also has a private vault behind a login: documents, marksheets, tasks and contacts live there, and…"
+      }
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9b3fb1ff3f",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b20356d747",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/projects",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_5f3a61d888",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "block",
+       "pageId": "pg_note_vault",
+       "blockId": "blk_f12e7162",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~91 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-17T16:20:09.369Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~52 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_eb1e0d9f",
+    "at": "2026-10-16T16:24:36.399Z",
+    "finishedAt": "2026-10-16T16:24:36.475Z",
+    "actor": "scheduler",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 17,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_3554c1ded9",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/projects",
+      "evidence": [
+       "<title> = \"Projects\" (8 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "title",
+       "value": "Projects — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_532995f46b",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/projects",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "description",
+       "value": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+      }
+     },
+     {
+      "id": "fnd_8e8ab822d7",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<title> = \"Private vault\" (13 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "title",
+       "value": "Why my website has a private vault — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_de6846bf77",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "description",
+       "value": "Most personal websites are a set of public pages. Mine also has a private vault behind a login: documents, marksheets, tasks and contacts live there, and…"
+      }
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9b3fb1ff3f",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b20356d747",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/projects",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_5f3a61d888",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "block",
+       "pageId": "pg_note_vault",
+       "blockId": "blk_f12e7162",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~91 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-16T16:24:36.399Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~52 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_3dea590b",
+    "at": "2026-10-15T16:20:08.726Z",
+    "finishedAt": "2026-10-15T16:20:08.786Z",
+    "actor": "scheduler",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 17,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_3554c1ded9",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/projects",
+      "evidence": [
+       "<title> = \"Projects\" (8 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "title",
+       "value": "Projects — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_532995f46b",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/projects",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "description",
+       "value": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+      }
+     },
+     {
+      "id": "fnd_8e8ab822d7",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<title> = \"Private vault\" (13 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "title",
+       "value": "Why my website has a private vault — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_de6846bf77",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "description",
+       "value": "Most personal websites are a set of public pages. Mine also has a private vault behind a login: documents, marksheets, tasks and contacts live there, and…"
+      }
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9b3fb1ff3f",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b20356d747",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/projects",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_5f3a61d888",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "block",
+       "pageId": "pg_note_vault",
+       "blockId": "blk_f12e7162",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~91 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-15T16:20:08.726Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~52 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_fb2adefa",
+    "at": "2026-10-15T14:03:55.821Z",
+    "finishedAt": "2026-10-15T14:03:55.918Z",
+    "actor": "scheduler",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 16,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_3554c1ded9",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/projects",
+      "evidence": [
+       "<title> = \"Projects\" (8 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "title",
+       "value": "Projects — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_532995f46b",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/projects",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "description",
+       "value": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+      }
+     },
+     {
+      "id": "fnd_8e8ab822d7",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<title> = \"Private vault\" (13 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "title",
+       "value": "Why my website has a private vault — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_de6846bf77",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "description",
+       "value": "Most personal websites are a set of public pages. Mine also has a private vault behind a login: documents, marksheets, tasks and contacts live there, and…"
+      }
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9b3fb1ff3f",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b20356d747",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/projects",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_5f3a61d888",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "block",
+       "pageId": "pg_note_vault",
+       "blockId": "blk_f12e7162",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~91 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-15T14:03:55.821Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~52 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_23b50984",
+    "at": "2026-10-13T16:25:08.561Z",
+    "finishedAt": "2026-10-13T16:25:08.676Z",
+    "actor": "scheduler",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 16,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_3554c1ded9",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/projects",
+      "evidence": [
+       "<title> = \"Projects\" (8 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "title",
+       "value": "Projects — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_532995f46b",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/projects",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "description",
+       "value": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+      }
+     },
+     {
+      "id": "fnd_8e8ab822d7",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<title> = \"Private vault\" (13 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "title",
+       "value": "Why my website has a private vault — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_de6846bf77",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "description",
+       "value": "Most personal websites are a set of public pages. Mine also has a private vault behind a login: documents, marksheets, tasks and contacts live there, and…"
+      }
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9b3fb1ff3f",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b20356d747",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/projects",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_5f3a61d888",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "block",
+       "pageId": "pg_note_vault",
+       "blockId": "blk_f12e7162",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~91 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-13T16:25:08.561Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~52 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   },
+   {
+    "id": "aud_85d784ba",
+    "at": "2026-10-12T16:20:04.663Z",
+    "finishedAt": "2026-10-12T16:20:04.753Z",
+    "actor": "scheduler",
+    "pagesInspected": [
+     "/",
+     "/about",
+     "/projects",
+     "/notes",
+     "/contact",
+     "/notes/building-a-private-vault"
+    ],
+    "requests": 16,
+    "findings": [
+     {
+      "id": "fnd_22c7648cc3",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 80,
+      "check": "facts.unverified",
+      "category": "Accuracy",
+      "severity": "medium",
+      "title": "Published pages rely on 4 unverified facts",
+      "url": "site",
+      "evidence": [
+       "Location: “Bhubaneswar, Odisha, India” — Pending confirmation — used on /, /about",
+       "Education: “BBA, Utkal University (in progress)” — Pending confirmation — used on /, /about",
+       "Experience: “Freelance web developer (remote), Nov 2025 – Jun 2026” — Pending confirmation — used on /about",
+       "Display name: “Suraj Dhal” — Pending confirmation — used on /notes/building-a-private-vault"
+      ],
+      "recommendation": "Confirm each fact in Vault → Approved facts (or correct the pages). Consistent entity facts help search and AI answers — but only if they are true.",
+      "confidence": "Verified",
+      "impact": 4,
+      "urgency": 4,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9a475b2794",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 30,
+      "check": "data.gsc",
+      "category": "Measurement",
+      "severity": "info",
+      "title": "No Search Console data connected",
+      "url": "site",
+      "evidence": [
+       "No GSC property connected or export imported"
+      ],
+      "recommendation": "Verify the domain property in Google Search Console and import a Performance → Queries export (Visibility → Search data). Until then, impressions, clicks and queries are Unknown.",
+      "confidence": "Verified",
+      "impact": 4,
+      "effort": 2
+     },
+     {
+      "id": "fnd_3554c1ded9",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/projects",
+      "evidence": [
+       "<title> = \"Projects\" (8 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "title",
+       "value": "Projects — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_532995f46b",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/projects",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_projects",
+       "field": "description",
+       "value": "Things I have designed, pitched or built. Each one lists my role and its current stage."
+      }
+     },
+     {
+      "id": "fnd_8e8ab822d7",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 27,
+      "check": "meta.title",
+      "category": "On-page",
+      "severity": "medium",
+      "title": "Title tag is too short to describe the page",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<title> = \"Private vault\" (13 chars)"
+      ],
+      "recommendation": "Use a specific, truthful title of roughly 30–60 characters that names the topic first.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "title",
+       "value": "Why my website has a private vault — Suraj Dhal"
+      }
+     },
+     {
+      "id": "fnd_de6846bf77",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 27,
+      "check": "meta.desc",
+      "category": "On-page",
+      "severity": "high",
+      "title": "Missing meta description",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "No <meta name=\"description\">"
+      ],
+      "recommendation": "Write a 120–155 character summary of what the reader gets. Search engines may still rewrite it.",
+      "confidence": "Likely",
+      "impact": 3,
+      "effort": 1,
+      "proposal": {
+       "kind": "seo",
+       "pageId": "pg_note_vault",
+       "field": "description",
+       "value": "Most personal websites are a set of public pages. Mine also has a private vault behind a login: documents, marksheets, tasks and contacts live there, and…"
+      }
+     },
+     {
+      "id": "fnd_4f18ce8b24",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 25,
+      "check": "domain.unverified",
+      "category": "Canonicalization",
+      "severity": "high",
+      "title": "Canonical domain not yet verified",
+      "url": "site",
+      "evidence": [
+       "Canonical URLs point to https://surajdhal.com",
+       "Site settings: canonicalVerified = false",
+       "02_WEBSITE_PROFILE: \"Canonical website: To be confirmed\""
+      ],
+      "recommendation": "Confirm https://surajdhal.com (https, with or without www) is the live production host, then mark it verified in Site settings. Every canonical, sitemap and JSON-LD URL depends on it.",
+      "confidence": "Unknown",
+      "impact": 5,
+      "urgency": 5,
+      "effort": 1
+     },
+     {
+      "id": "fnd_9b3fb1ff3f",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b20356d747",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/projects",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "file_alt",
+       "fileId": "file_cover_site",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_5f3a61d888",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 18,
+      "check": "img.alt:/media/website-vault-cover.svg",
+      "category": "Images",
+      "severity": "medium",
+      "title": "Image has empty alt text",
+      "url": "/notes/building-a-private-vault",
+      "evidence": [
+       "<img src=\"/media/website-vault-cover.svg\" alt=\"\">"
+      ],
+      "recommendation": "Describe what the image shows and why it is there. Use empty alt only for purely decorative images.",
+      "confidence": "Likely",
+      "impact": 2,
+      "effort": 1,
+      "proposal": {
+       "kind": "block",
+       "pageId": "pg_note_vault",
+       "blockId": "blk_f12e7162",
+       "field": "alt",
+       "value": "Cover illustration for the website vault project"
+      }
+     },
+     {
+      "id": "fnd_b6ed463a47",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 12,
+      "check": "entity.sameas",
+      "category": "Entity",
+      "severity": "low",
+      "title": "Person markup has no verified profile links (sameAs)",
+      "url": "/",
+      "evidence": [
+       "sameAs is empty"
+      ],
+      "recommendation": "Add only profiles you control (e.g. LinkedIn, GitHub) once their URLs are verified. Never add profiles that are not yours.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 1
+     },
+     {
+      "id": "fnd_7b3b6c903e",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/about",
+      "evidence": [
+       "~93 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     },
+     {
+      "id": "fnd_571ce5f802",
+      "status": "open",
+      "detectedAt": "2026-10-12T16:20:04.663Z",
+      "priority": 4,
+      "check": "content.thin",
+      "category": "Content",
+      "severity": "low",
+      "title": "Very little text on the page",
+      "url": "/notes",
+      "evidence": [
+       "~52 words of main content"
+      ],
+      "recommendation": "Hypothesis: add context a recruiter or peer would need (what, why, outcome, your role). Do not pad.",
+      "confidence": "Hypothesis",
+      "impact": 2,
+      "effort": 3
+     }
+    ],
+    "resolved": [],
+    "tools": [
+     "HTTP crawl of public site",
+     "robots.txt",
+     "sitemap.xml",
+     "HTML/JSON-LD parse",
+     "privacy projection check"
+    ],
+    "limitations": [
+     "No Search Console data — demand, impressions and indexation are Unknown",
+     "Core Web Vitals not measured (needs field data, e.g. CrUX)",
+     "Rendering checked as server HTML only",
+     "Off-site entity signals not checked"
+    ]
+   }
+  ],
+  "tasks": [],
+  "changes": [],
+  "gsc": null,
+  "aiCitations": null
+ },
+ "backups": [
+  {
+   "id": "bk_2026-10-21T16-21-06-902Z",
+   "at": "2026-10-21T16:21:06.906Z",
+   "actor": "scheduler",
+   "dbHash": "a8db22401bd4f8a8d7a5eff72ab65ce03b867d53370545832092b5af724498c5",
+   "dbBytes": 147664,
+   "files": 6,
+   "newBlobs": 0,
+   "reusedBlobs": 6,
+   "newBytes": 0,
+   "status": "completed",
+   "verifiedAt": "2026-10-21T16:21:06.915Z",
+   "verified": true
+  },
+  {
+   "id": "bk_2026-10-20T16-21-09-480Z",
+   "at": "2026-10-20T16:21:09.483Z",
+   "actor": "scheduler",
+   "dbHash": "7e8f02db8c62694479e45c6a2c8387edff546eb3adeca48ca1569e3b5b8bf5ed",
+   "dbBytes": 124938,
+   "files": 6,
+   "newBlobs": 0,
+   "reusedBlobs": 6,
+   "newBytes": 0,
+   "status": "completed",
+   "verifiedAt": "2026-10-20T16:21:09.489Z",
+   "verified": true
+  },
+  {
+   "id": "bk_2026-10-20T14-19-18-298Z",
+   "at": "2026-10-20T14:19:18.299Z",
+   "actor": "scheduler",
+   "dbHash": "7e887a93c0ee46c5009d2d3ed4bf0c0747fabd700ad269878e9c2be957ed98ce",
+   "dbBytes": 114082,
+   "files": 6,
+   "newBlobs": 0,
+   "reusedBlobs": 6,
+   "newBytes": 0,
+   "status": "completed",
+   "verifiedAt": "2026-10-20T14:19:18.304Z",
+   "verified": true
+  },
+  {
+   "id": "bk_2026-10-18T16-28-02-044Z",
+   "at": "2026-10-18T16:28:02.046Z",
+   "actor": "scheduler",
+   "dbHash": "e645b95f02f92ace939a40d3256e05c955f0c4a9caa180a1e3ce5ee23c22eccf",
+   "dbBytes": 104510,
+   "files": 6,
+   "newBlobs": 0,
+   "reusedBlobs": 6,
+   "newBytes": 0,
+   "status": "completed",
+   "verifiedAt": "2026-10-18T16:28:02.052Z",
+   "verified": true
+  },
+  {
+   "id": "bk_2026-10-17T16-21-09-386Z",
+   "at": "2026-10-17T16:21:09.389Z",
+   "actor": "scheduler",
+   "dbHash": "86c027543dffbfab7924dd1e1a459af2bd9a60a59bf013e170bfd9a406e40ee2",
+   "dbBytes": 95471,
+   "files": 6,
+   "newBlobs": 0,
+   "reusedBlobs": 6,
+   "newBytes": 0,
+   "status": "completed",
+   "verifiedAt": "2026-10-17T16:21:09.397Z",
+   "verified": true
+  },
+  {
+   "id": "bk_2026-10-16T16-24-36-476Z",
+   "at": "2026-10-16T16:24:36.477Z",
+   "actor": "scheduler",
+   "dbHash": "8cac56b592a3f2edd8d3b324e5590a001cc100cc8788e517f15010e1bf887165",
+   "dbBytes": 86432,
+   "files": 6,
+   "newBlobs": 0,
+   "reusedBlobs": 6,
+   "newBytes": 0,
+   "status": "completed",
+   "verifiedAt": "2026-10-16T16:24:36.482Z",
+   "verified": true
+  },
+  {
+   "id": "bk_2026-10-15T16-21-08-728Z",
+   "at": "2026-10-15T16:21:08.731Z",
+   "actor": "scheduler",
+   "dbHash": "4e2042fd485bb1a759d55628c0283647324648f45213bc9b9405c09483d0d676",
+   "dbBytes": 77406,
+   "files": 6,
+   "newBlobs": 0,
+   "reusedBlobs": 6,
+   "newBytes": 0,
+   "status": "completed",
+   "verifiedAt": "2026-10-15T16:21:08.739Z",
+   "verified": true
+  },
+  {
+   "id": "bk_2026-10-15T14-03-55-918Z",
+   "at": "2026-10-15T14:03:55.920Z",
+   "actor": "scheduler",
+   "dbHash": "9c43ea81e958d8c39f2d835e3ecd3bdcd73ffe2c391036083837e24375217ea1",
+   "dbBytes": 67264,
+   "files": 6,
+   "newBlobs": 0,
+   "reusedBlobs": 6,
+   "newBytes": 0,
+   "status": "completed",
+   "verifiedAt": "2026-10-15T14:03:55.922Z",
+   "verified": true
+  },
+  {
+   "id": "bk_2026-10-13T16-25-08-676Z",
+   "at": "2026-10-13T16:25:08.680Z",
+   "actor": "scheduler",
+   "dbHash": "ebf0cd3bb3c4e99fc4b14bf610927f4aa0b1c0eb634928aeb1e099925983f860",
+   "dbBytes": 58221,
+   "files": 6,
+   "newBlobs": 3,
+   "reusedBlobs": 3,
+   "newBytes": 26415,
+   "status": "completed",
+   "verifiedAt": "2026-10-13T16:25:08.681Z",
+   "verified": true
+  },
+  {
+   "id": "bk_2026-10-12T16-21-04-674Z",
+   "at": "2026-10-12T16:21:04.682Z",
+   "actor": "scheduler",
+   "dbHash": "67266fdcfcc9e2762d93f7a9dca8f8e2e3fd233cfe973775418dca19c7caad78",
+   "dbBytes": 48703,
+   "files": 6,
+   "newBlobs": 6,
+   "reusedBlobs": 0,
+   "newBytes": 7198,
+   "status": "completed",
+   "verifiedAt": "2026-10-12T16:21:04.685Z",
+   "verified": true
+  }
+ ]
+}
