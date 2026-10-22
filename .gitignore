@@ -7,8 +7,17 @@
 ehthumbs.db
 Thumbs.db
 
-# Dependencies
+# Dependencies & Build Output
 node_modules/
+.next/
+*.tsbuildinfo
+
+# Local secrets
+.env*
+!.env.example
+
+# Accidental local filesystem alias
+Macintosh HD
 
 # Application Logs & Runtime Backups
 app/server.log

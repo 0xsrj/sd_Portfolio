@@ -66,7 +66,48 @@
 ## F. Search Appearance & Structured Data (JSON-LD)
 - [ ] **JSON-LD Schema**:
   - `WebSite` schema on homepage with site navigation.
-  - `Person` schema for Suraj Dhal (name, job title, social profiles, expertise).
+  - `Person` schema for Suraj Dhal (verified biographical facts & education):
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Suraj Dhal",
+  "url": "https://surajdhal.com",
+  "jobTitle": "Digital Marketer & Prompt Engineer",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Surajdhal.com"
+  },
+  "birthDate": "2006-08-16",
+  "birthPlace": {
+    "@type": "Place",
+    "name": "Bhubaneswar, Odisha, India"
+  },
+  "sameAs": [
+    "https://github.com/",
+    "https://linkedin.com/"
+  ]
+}
+```
+  - `Article` schema for Case Studies (e.g. Japanese Coffee Culture):
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Coffee Became Part of Japanese Culture",
+  "author": {
+    "@type": "Person",
+    "name": "Suraj Dhal"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Surajdhal.com",
+    "url": "https://surajdhal.com"
+  },
+  "datePublished": "2026-01-01",
+  "description": "An analytical case study tracing the historical adoption and cultural integration of coffee in Japan."
+}
+```
   - `BreadcrumbList` on subpages and project case studies.
 - [ ] **Schema Accuracy**: Structured data matches visible, verifiable page content exactly.
 - [ ] **Open Graph & Twitter Cards**:
@@ -76,7 +117,7 @@
 
 ---
 
-## G. Authority, Backlinks & Professional Profiles
+## G. Authority & Professional Profiles
 - [ ] **Verified Profiles**: Maintain two-way linking between official website (`surajdhal.com`) and GitHub, LinkedIn, Twitter/X, and 21st.dev profiles.
 - [ ] **Link Integrity**: Avoid manipulative link practices; focus on organic editorial references from real open-source and design projects.
 

@@ -1,0 +1,208 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  /* 7-Color Core Palette Constants */
+  --palette-obsidian: #0A0C0F;
+  --palette-graphite: #171A20;
+  --palette-ivory: #F4F0E8;
+  --palette-steel: #A6ADB7;
+  --palette-electric-orange: #FF782A;
+  --palette-midnight-blue: #263F5B;
+  --palette-oxblood: #713448;
+
+  /* Light Editorial Palette (Warm Ivory & Midnight Blue) */
+  --bg-canvas: #F4F0E8;
+  --bg-canvas-subtle: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #EDE7DD;
+  --bg-surface-sunken: #E5DFD4;
+  --bg-glass: rgba(244, 240, 232, 0.82);
+  --bg-glass-heavy: rgba(244, 240, 232, 0.94);
+
+  /* Typography */
+  --text-primary: #0A0C0F;
+  --text-secondary: #263F5B;
+  --text-muted: #A6ADB7;
+  --text-inverse: #F4F0E8;
+
+  /* Borders & Specular Physics */
+  --border-subtle: rgba(10, 12, 15, 0.08);
+  --border-hover: rgba(10, 12, 15, 0.16);
+  --border-specular: rgba(255, 255, 255, 0.95);
+  --border-mix-contrast: rgba(10, 12, 15, 0.12);
+
+  /* Signature Accents */
+  --accent-orange: #FF782A;
+  --accent-orange-soft: #FFA05C;
+  --accent-orange-hover: #E66215;
+  --accent-ember-glow: rgba(255, 120, 42, 0.20);
+  --accent-ember-subtle: rgba(255, 120, 42, 0.08);
+  --accent-midnight: #263F5B;
+  --accent-oxblood: #713448;
+
+  /* Mixed Mode Elements (Dark Anchor inside Light) */
+  --mix-anchor-bg: #171A20;
+  --mix-anchor-border: rgba(255, 255, 255, 0.12);
+  --mix-anchor-text: #F4F0E8;
+  --mix-anchor-muted: #A6ADB7;
+}
+
+.dark, [data-theme="dark"], [data-theme="approved"] {
+  /* Dark Pro Palette (Obsidian, Graphite & Electric Orange) */
+  --bg-canvas: #0A0C0F;
+  --bg-canvas-subtle: #060709;
+  --bg-surface: #171A20;
+  --bg-surface-elevated: #22262E;
+  --bg-surface-sunken: #0E1014;
+  --bg-glass: rgba(23, 26, 32, 0.75);
+  --bg-glass-heavy: rgba(17, 20, 25, 0.90);
+
+  /* Typography */
+  --text-primary: #F4F0E8;
+  --text-secondary: #A6ADB7;
+  --text-muted: #6E7582;
+  --text-inverse: #0A0C0F;
+
+  /* Borders & Specular Physics */
+  --border-subtle: rgba(244, 240, 232, 0.08);
+  --border-hover: rgba(244, 240, 232, 0.18);
+  --border-specular: rgba(255, 255, 255, 0.20);
+  --border-mix-contrast: rgba(244, 240, 232, 0.14);
+
+  /* Signature Accents */
+  --accent-orange: #FF782A;
+  --accent-orange-soft: #FFA05C;
+  --accent-orange-hover: #FF8D47;
+  --accent-ember-glow: rgba(255, 120, 42, 0.28);
+  --accent-ember-subtle: rgba(255, 120, 42, 0.10);
+  --accent-midnight: #263F5B;
+  --accent-oxblood: #713448;
+
+  /* Mixed Mode Elements (Light Island inside Dark) */
+  --mix-anchor-bg: #FFFFFF;
+  --mix-anchor-border: rgba(10, 12, 15, 0.10);
+  --mix-anchor-text: #0A0C0F;
+  --mix-anchor-muted: #263F5B;
+}
+
+/* Theme candidates override semantic roles only. Components should never depend
+   on these candidate names or their raw color values. */
+[data-theme="editorial"] {
+  --bg-canvas: #f4f0e8;
+  --bg-canvas-subtle: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ede7dd;
+  --bg-surface-sunken: #e5dfd4;
+  --bg-glass: rgba(244, 240, 232, 0.82);
+  --bg-glass-heavy: rgba(244, 240, 232, 0.94);
+  --text-primary: #0a0c0f;
+  --text-secondary: #263f5b;
+  --text-muted: #5d6672;
+  --text-inverse: #f4f0e8;
+  --border-subtle: rgba(10, 12, 15, 0.08);
+  --border-hover: rgba(10, 12, 15, 0.16);
+  --border-specular: rgba(255, 255, 255, 0.95);
+  --border-mix-contrast: rgba(10, 12, 15, 0.12);
+  --accent-orange: #e66215;
+  --accent-orange-soft: #ff9b5f;
+  --accent-orange-hover: #c94f0d;
+  --accent-ember-glow: rgba(230, 98, 21, 0.2);
+  --accent-ember-subtle: rgba(230, 98, 21, 0.08);
+  --mix-anchor-bg: #171a20;
+  --mix-anchor-border: rgba(255, 255, 255, 0.12);
+  --mix-anchor-text: #f4f0e8;
+  --mix-anchor-muted: #a6adb7;
+}
+
+[data-theme="ember"] {
+  --bg-canvas: #120d0b;
+  --bg-canvas-subtle: #0b0807;
+  --bg-surface: #211613;
+  --bg-surface-elevated: #2c1d18;
+  --bg-surface-sunken: #170f0d;
+  --bg-glass: rgba(33, 22, 19, 0.78);
+  --bg-glass-heavy: rgba(24, 15, 12, 0.92);
+  --text-primary: #fff4ec;
+  --text-secondary: #d7b9a7;
+  --text-muted: #9d7967;
+  --text-inverse: #120d0b;
+  --border-subtle: rgba(255, 244, 236, 0.1);
+  --border-hover: rgba(255, 244, 236, 0.2);
+  --border-specular: rgba(255, 214, 190, 0.22);
+  --border-mix-contrast: rgba(255, 244, 236, 0.14);
+  --accent-orange: #ff782a;
+  --accent-orange-soft: #ffad7d;
+  --accent-orange-hover: #e66215;
+  --accent-ember-glow: rgba(255, 120, 42, 0.3);
+  --accent-ember-subtle: rgba(255, 120, 42, 0.1);
+  --mix-anchor-bg: #fff4ec;
+  --mix-anchor-border: rgba(18, 13, 11, 0.12);
+  --mix-anchor-text: #120d0b;
+  --mix-anchor-muted: #725244;
+}
+
+[data-theme="coastal"] {
+  --bg-canvas: #0b1118;
+  --bg-canvas-subtle: #070c12;
+  --bg-surface: #141e29;
+  --bg-surface-elevated: #1c2a38;
+  --bg-surface-sunken: #0e171f;
+  --bg-glass: rgba(20, 30, 41, 0.78);
+  --bg-glass-heavy: rgba(12, 20, 28, 0.92);
+  --text-primary: #eef7f7;
+  --text-secondary: #a9c1c6;
+  --text-muted: #6f8d95;
+  --text-inverse: #0b1118;
+  --border-subtle: rgba(238, 247, 247, 0.1);
+  --border-hover: rgba(238, 247, 247, 0.2);
+  --border-specular: rgba(201, 232, 235, 0.2);
+  --border-mix-contrast: rgba(238, 247, 247, 0.14);
+  --accent-orange: #f18a4c;
+  --accent-orange-soft: #f4b27f;
+  --accent-orange-hover: #d96d31;
+  --accent-ember-glow: rgba(241, 138, 76, 0.25);
+  --accent-ember-subtle: rgba(241, 138, 76, 0.09);
+  --mix-anchor-bg: #eef7f7;
+  --mix-anchor-border: rgba(11, 17, 24, 0.12);
+  --mix-anchor-text: #0b1118;
+  --mix-anchor-muted: #486570;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glass Surface Utilities */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 0 var(--border-specular);
+}
+
+.glass-panel-heavy {
+  background: var(--bg-glass-heavy);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 0 var(--border-specular);
+}
+
+/* Action Orange Glow Utility */
+.glow-orange {
+  box-shadow: 0 0 25px var(--accent-ember-glow);
+}
+
+/* Mixed Dual-Tone Island */
+.mix-island {
+  background-color: var(--mix-anchor-bg);
+  border: 1px solid var(--mix-anchor-border);
+  color: var(--mix-anchor-text);
+}

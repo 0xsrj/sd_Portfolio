@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "project": {
+    "name": "surajdhal-com",
+    "productType": null,
+    "stack": [
+      "nextjs",
+      "react",
+      "shadcn",
+      "tailwind-v3"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "app/globals.css"
+    ],
+    "components": [
+      "components/ui"
+    ],
+    "assets": [
+      "public/assets"
+    ],
+    "instructions": [
+      "DESIGN.md",
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {
+      "--text-primary": {
+        "value": "#eef7f7",
+        "source": "app/globals.css"
+      },
+      "--text-secondary": {
+        "value": "#a9c1c6",
+        "source": "app/globals.css"
+      },
+      "--text-muted": {
+        "value": "#6f8d95",
+        "source": "app/globals.css"
+      },
+      "--border-subtle": {
+        "value": "rgba(238, 247, 247, 0.1)",
+        "source": "app/globals.css"
+      },
+      "--border-hover": {
+        "value": "rgba(238, 247, 247, 0.2)",
+        "source": "app/globals.css"
+      },
+      "--border-specular": {
+        "value": "rgba(201, 232, 235, 0.2)",
+        "source": "app/globals.css"
+      },
+      "--border-mix-contrast": {
+        "value": "rgba(238, 247, 247, 0.14)",
+        "source": "app/globals.css"
+      },
+      "--accent-orange": {
+        "value": "#f18a4c",
+        "source": "app/globals.css"
+      },
+      "--accent-orange-soft": {
+        "value": "#f4b27f",
+        "source": "app/globals.css"
+      },
+      "--accent-orange-hover": {
+        "value": "#d96d31",
+        "source": "app/globals.css"
+      },
+      "--accent-ember-glow": {
+        "value": "rgba(241, 138, 76, 0.25)",
+        "source": "app/globals.css"
+      },
+      "--accent-ember-subtle": {
+        "value": "rgba(241, 138, 76, 0.09)",
+        "source": "app/globals.css"
+      },
+      "--accent-midnight": {
+        "value": "#263F5B",
+        "source": "app/globals.css"
+      },
+      "--accent-oxblood": {
+        "value": "#713448",
+        "source": "app/globals.css"
+      },
+      "--mix-anchor-border": {
+        "value": "rgba(11, 17, 24, 0.12)",
+        "source": "app/globals.css"
+      },
+      "--mix-anchor-muted": {
+        "value": "#486570",
+        "source": "app/globals.css"
+      }
+    },
+    "typography": {
+      "--text-inverse": {
+        "value": "#0b1118",
+        "source": "app/globals.css"
+      },
+      "--mix-anchor-text": {
+        "value": "#0b1118",
+        "source": "app/globals.css"
+      }
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [
+      "dot-background-demo",
+      "glass-folder-cards",
+      "logo",
+      "magnetic-button",
+      "motion-footer",
+      "parallax-scroll",
+      "photo-booth",
+      "progressive-blur",
+      "rolling-counter",
+      "smooth-scroll",
+      "theme-preview-switcher",
+      "theme-toggle"
+    ],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    "Use a single fixed dark theme across routes; do not expose a theme switcher.",
+    "Use a route-aware Morphing Scroll Navbar: section tracking on the homepage and page navigation on separate routes."
+  ],
+  "evidence": [
+    {
+      "fact": "components.installed",
+      "source": "components/ui"
+    },
+    {
+      "fact": "design.colorMode:light-and-dark",
+      "source": "app/globals.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "app/globals.css"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "DESIGN.md"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:shadcn",
+      "source": "components.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v3",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-10-22T21:48:51.813Z"
+}

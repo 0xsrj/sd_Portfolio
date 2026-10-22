@@ -1,0 +1,34 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "visibility": "public",
+      "indexable": true,
+      "status": "implemented"
+    },
+    {
+      "path": "/sign-in",
+      "visibility": "public",
+      "indexable": false,
+      "status": "partial"
+    },
+    {
+      "path": "/vault",
+      "visibility": "prototype",
+      "indexable": false,
+      "status": "partial"
+    },
+    {
+      "path": "/robots.txt",
+      "visibility": "public",
+      "indexable": false,
+      "status": "implemented"
+    },
+    {
+      "path": "/sitemap.xml",
+      "visibility": "public",
+      "indexable": false,
+      "status": "implemented"
+    }
+  ]
+}
