@@ -19,6 +19,12 @@
       "status": "partial"
     },
     {
+      "path": "/transition-lab",
+      "visibility": "public",
+      "indexable": false,
+      "status": "implemented"
+    },
+    {
       "path": "/robots.txt",
       "visibility": "public",
       "indexable": false,

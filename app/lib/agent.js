@@ -9,9 +9,10 @@ const fs = require('node:fs');
 
 const defaultBaseUrl = process.env.AUDIT_BASE_URL || process.env.AUDIT_URL || 'http://localhost:3000';
 const baseUrl = new URL(defaultBaseUrl).origin;
+const manifestRoutes = JSON.parse(fs.readFileSync('docs/route-manifest.json', 'utf8')).routes;
 const routes = process.env.AUDIT_URL
-  ? [new URL(process.env.AUDIT_URL).pathname || '/']
-  : JSON.parse(fs.readFileSync('docs/route-manifest.json', 'utf8')).routes.map((route) => route.path);
+  ? manifestRoutes.filter((route) => route.path === (new URL(process.env.AUDIT_URL).pathname || '/'))
+  : manifestRoutes;
 
 async function fetchRoute(path) {
   const response = await fetch(new URL(path, baseUrl), {
@@ -20,7 +21,8 @@ async function fetchRoute(path) {
   return { status: response.status, body: await response.text() };
 }
 
-function checkPage(path, body, status) {
+function checkPage(route, body, status) {
+  const { path } = route;
   const checks = [];
   const report = (name, passed, evidence) => {
     checks.push({ name, passed, evidence });
@@ -44,7 +46,7 @@ function checkPage(path, body, status) {
     report('Person JSON-LD', hasPersonSchema, hasPersonSchema ? 'Person schema found' : 'Person schema missing');
   }
 
-  if (path === '/vault' || path === '/sign-in') {
+  if (route.indexable === false) {
     const hasNoindex = /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(body);
     report('Private/prototype noindex', hasNoindex, hasNoindex ? 'noindex found' : 'noindex missing');
   }
@@ -57,12 +59,22 @@ async function audit() {
   const routeResults = [];
   let failed = false;
 
-  for (const path of routes) {
+  for (const route of routes) {
+    const { path } = route;
     try {
       const result = await fetchRoute(path);
-      const checks = path.endsWith('.xml') || path.endsWith('.txt')
-        ? [{ name: 'HTTP status', passed: result.status === 200, evidence: `${result.status}` }]
-        : checkPage(path, result.body, result.status);
+      const checks = path.endsWith('.txt')
+        ? [
+          { name: 'HTTP status', passed: result.status === 200, evidence: `${result.status}` },
+          { name: 'Disallow directive', passed: /(?:^|\r?\n)Disallow:\s+\/\S*\s*(?:\r?\n|$)/.test(result.body), evidence: 'standalone Disallow path line' },
+          { name: 'Sitemap directive', passed: /(?:^|\r?\n)Sitemap:\s*\S+\s*(?:\r?\n|$)/.test(result.body), evidence: 'Sitemap line found' },
+        ]
+        : path.endsWith('.xml')
+          ? [
+            { name: 'HTTP status', passed: result.status === 200, evidence: `${result.status}` },
+            { name: 'Sitemap locations', passed: /<loc>[^<]+<\/loc>/i.test(result.body), evidence: 'at least one <loc> element' },
+          ]
+          : checkPage(route, result.body, result.status);
       const passed = checks.filter((check) => check.passed).length;
       const routePassed = passed === checks.length;
       failed ||= !routePassed;

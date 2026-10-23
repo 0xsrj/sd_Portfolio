@@ -13,9 +13,9 @@ Every language, framework, and rendering strategy in this stack is chosen specif
 ### 1.1 Why These Languages & Frameworks Were Chosen for SEO
 * **Next.js (App Router with SSR, SSG & ISR):** Unlike traditional single-page React apps (Vite/CRA) that serve an empty HTML shell and force Googlebot to wait for heavy JavaScript execution, Next.js pre-renders complete, crawlable HTML on the server. Tier 1 and Tier 2 public previews are served instantly via Static Site Generation (SSG) and Incremental Static Regeneration (ISR) for sub-second Time to First Byte (TTFB).
 * **Semantic HTML5 + JSX (Server Components by Default):** All primary content, headings (`<h1>`–`<h4>`), articles, and navigation links are rendered as pure zero-bundle-size React Server Components. Interactive motion (`"use client"`) is strictly isolated to leaf-node UI wrappers so text and links are 100% visible in raw page source.
-* **TypeScript (Strict Mode):** Enforces compile-time validation on all route metadata, OpenGraph properties, and JSON-LD Entity Schema objects (defined in `seo.md`) so broken or missing SEO tags can never deploy to production.
+* **TypeScript (Strict Mode):** Provides compile-time validation for route metadata, OpenGraph properties, and JSON-LD Entity Schema objects (defined in `seo.md`); the project’s build and visibility checks are still required to catch missing or incorrect SEO output.
 * **Tailwind CSS + CSS Variables:** Compiles to a tiny, static, purged CSS file at build time with **zero runtime JavaScript styling overhead** (unlike CSS-in-JS libraries that hurt Core Web Vitals and INP/LCP scores).
-* **Hardware-Accelerated Motion (`framer-motion` + `lenis`):** Uses CSS `transform` and `opacity` properties on the GPU compositor thread so rich Apple/21st.dev animations never trigger layout thrashing or hurt Google's Cumulative Layout Shift (CLS) metric.
+* **Hardware-Accelerated Motion (`framer-motion` + `lenis`):** Favors CSS `transform` and `opacity` properties for rich Apple/21st.dev animations, with layout-thrashing and CLS reduction treated as implementation goals that must be validated in practice.
 
 ### 1.2 Backend, Database & Infrastructure
 * **Database & Auth:** **Supabase** (PostgreSQL with Row-Level Security strictly enabled).

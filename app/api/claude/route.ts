@@ -29,8 +29,7 @@ function hasValidAccessToken(request: Request, expectedToken: string): boolean {
   const provided = Buffer.from(authorization.slice(7), 'utf8');
   const expected = Buffer.from(expectedToken, 'utf8');
 
-  return expected.length >= 32 &&
-    provided.length === expected.length &&
+  return provided.length === expected.length &&
     timingSafeEqual(provided, expected);
 }
 
@@ -112,7 +111,10 @@ export async function POST(request: Request): Promise<Response> {
   const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
   const accessToken = process.env.CLAUDE_API_ACCESS_TOKEN?.trim();
 
-  if (!apiKey || !accessToken) {
+  if (!apiKey || !accessToken || accessToken.length < 32) {
+    if (accessToken && accessToken.length < 32) {
+      console.error('Claude API access token is configured but shorter than the required 32 characters');
+    }
     return jsonResponse({ error: 'Claude API is not configured on the server' }, 503);
   }
 

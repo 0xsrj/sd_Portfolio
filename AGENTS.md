@@ -52,7 +52,10 @@ integration, and deployment decisions.
 Whenever an agent builds or modifies any page or component:
 1. **Enforce `seo.md` Coding Standards:**
    * Keep text, headings (`<h1>`–`<h3>`), and internal `<Link>` tags in Server-Rendered HTML—never trap crawlable copy inside `<canvas>` or client-only state.
-   * Enforce Next.js `generateMetadata()` connected to the `seo_metadata` table.
+   * Use `generateMetadata()` backed by the `seo_metadata` table only when that
+     integration is configured and available. Otherwise use local or static
+     metadata, and report the unavailable integration explicitly; never imply
+     that persistence succeeded.
 2. **Execute `app/lib/agent.js`:** Run the built-in Visibility Agent against the updated route to audit status, metadata, heading hierarchy, image `alt` text, and JSON-LD Entity Schema as specified in `seo.md`.
 3. **Report Score in Preview:** Present the `app/lib/agent.js` SEO/AEO audit summary alongside the live visual preview.
 

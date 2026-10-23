@@ -32,6 +32,10 @@ HTML remain non-negotiable across all candidates.
 ## 1. Color Architecture: "Obsidian Titanium & Action Orange" (Light & Dark Mix)
 
 ### 1.1 The Light & Dark Mix Philosophy
+The Light, Dark, and Hybrid descriptions below are internal compositions within
+the single approved Obsidian Studio theme, not user-selectable themes or
+supported light/dark candidates. Named candidates are documented separately in
+the theme workflow and are not exposed as a public toggle or preview.
 Rather than a flat binary toggle, **Surajdhal.com** employs an orchestrated **Light & Dark Mix Palette** inspired by Apple Pro hardware packaging, macOS Sonoma translucent materials, and premium editorial layouts.
 
 The design system operates across three harmonized states:
@@ -264,7 +268,9 @@ Antigravity must adapt each 21st.dev baseline component strictly using these lig
    * Muted text (`text-muted`) is reserved for decorative timestamps, breadcrumbs, and disabled states.
 2. **Action Orange Contrast:**
    * When `#FF4F00` is used for text, it must only be placed on `#09090B`, `#121215`, or `#FFFFFF` to ensure high visibility.
-   * Buttons with `#FF4F00` background must use pure white text (`#FFFFFF`) with bold weight.
+   * Buttons using `#FF4F00` must use a darker orange background or dark text
+     to meet the 4.5:1 AA target for normal-size labels. White text is allowed
+     only when the label meets the required large-text contrast exception.
 3. **Motion Safety:**
    * All animations must respect `prefers-reduced-motion: reduce` by degrading gracefully to instant opacity transitions.
 

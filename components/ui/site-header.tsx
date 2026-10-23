@@ -8,7 +8,6 @@ import { LogoMark } from './logo';
 
 const sections = [
   { id: 'skills-stack', label: 'Tools' },
-  { id: 'bento-dashboard', label: 'Overview' },
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Work' },
   { id: 'contact', label: 'Contact' },

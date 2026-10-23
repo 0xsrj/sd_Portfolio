@@ -27,7 +27,7 @@ export default function SignInForm() {
           Suraj Dhal Platform
         </h1>
         <p className="mt-1 text-xs text-text-secondary">
-          Sign in to contribute to the Guestbook or unlock private telemetry.
+          Prototype gateway for planned community features and the future vault.
         </p>
       </div>
 
@@ -65,7 +65,7 @@ export default function SignInForm() {
           <div className="mt-6 space-y-3">
             <button
               type="button"
-              onClick={() => alert('Supabase Google OAuth initialization active.')}
+              onClick={() => alert('Google OAuth is not connected in this prototype.')}
               className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-xs font-medium text-text-primary hover:border-orange-action/40 hover:bg-surface-elevated transition-all shadow-sm"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24">
@@ -91,7 +91,7 @@ export default function SignInForm() {
 
             <button
               type="button"
-              onClick={() => alert('Supabase GitHub OAuth initialization active.')}
+              onClick={() => alert('GitHub OAuth is not connected in this prototype.')}
               className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-xs font-medium text-text-primary hover:border-orange-action/40 hover:bg-surface-elevated transition-all shadow-sm"
             >
               <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
@@ -116,9 +116,9 @@ export default function SignInForm() {
 
           {submitted ? (
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
-              <span className="text-xs font-semibold text-emerald-400">✓ Magic Link Dispatched</span>
+              <span className="text-xs font-semibold text-orange-action">Local prototype response</span>
               <p className="mt-1 text-[11px] text-text-secondary">
-                Check <span className="text-text-primary font-mono">{email}</span> to sign in instantly.
+                No email was sent and no session was created for <span className="text-text-primary font-mono">{email}</span>.
               </p>
             </div>
           ) : (
@@ -152,7 +152,7 @@ export default function SignInForm() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            alert('Hardware token validation initiated.');
+            alert('Vault authentication is not connected in this prototype.');
           }}
           className="mt-6 space-y-4"
         >
@@ -183,7 +183,8 @@ export default function SignInForm() {
       {/* Privacy Notice */}
       <div className="mt-6 border-t border-border-subtle pt-4 text-center">
         <p className="text-[11px] text-text-muted leading-relaxed">
-          Protected by Supabase Row-Level Security (RLS). Public preview notes are crawlable without authentication per SEO standards.
+          This prototype does not connect to Supabase Auth, OAuth, email delivery, or
+          Row-Level Security. Do not enter private information.
         </p>
       </div>
     </div>

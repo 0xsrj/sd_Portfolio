@@ -1,12 +1,10 @@
 # Suraj Dhal — Personal Website
 
 This repository contains the current Next.js App Router implementation of
-Surajdhal.com: a public portfolio, a sign-in flow, a private vault area, and
+Surajdhal.com: a public portfolio, a sign-in flow, a vault prototype, and
 supporting SEO/runtime utilities.
 
 ## Quick start
-
-```
 
 For deterministic local validation, run:
 
@@ -18,7 +16,9 @@ npm run lint
 
 `npm run audit` checks every route in [`docs/route-manifest.json`](docs/route-manifest.json)
 and requires a running site. The vault is currently a visual prototype, not a
-private or production-secure area; see [`docs/status.md`](docs/status.md).bash
+private or production-secure area; see [`docs/status.md`](docs/status.md).
+
+```bash
 npm install
 npm run dev
 ```
@@ -31,7 +31,7 @@ The development site is available at `http://localhost:3000`.
 | :--- | :--- |
 | `/` | Public portfolio homepage |
 | `/sign-in` | Sign-in experience |
-| `/vault` | Private vault interface |
+| `/vault` | Vault prototype interface |
 | `/robots.txt` | Crawler directives |
 | `/sitemap.xml` | Current public sitemap |
 | `/api/claude` | Authenticated server-to-server Claude proxy |

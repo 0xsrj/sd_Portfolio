@@ -61,7 +61,6 @@ const personSchema = {
     '@type': 'Place',
     name: 'Bhubaneswar, Odisha, India',
   },
-  sameAs: ['https://github.com/', 'https://linkedin.com/'],
 };
 
 export default function RootLayout({

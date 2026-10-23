@@ -1,6 +1,11 @@
 import type { Config } from 'tailwindcss';
 
-const config: Config = {
+const withOpacity = (token: string) => ({ opacityValue }: { opacityValue?: string }) =>
+  opacityValue === undefined
+    ? `var(${token})`
+    : `color-mix(in srgb, var(${token}) ${Number(opacityValue) * 100}%, transparent)`;
+
+const config = {
   darkMode: ['class', '[data-theme="dark"]'],
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -11,41 +16,41 @@ const config: Config = {
       colors: {
         canvas: {
           DEFAULT: 'var(--bg-canvas)',
-          subtle: 'var(--bg-canvas-subtle)',
+          subtle: withOpacity('--bg-canvas-subtle'),
         },
         surface: {
-          DEFAULT: 'var(--bg-surface)',
-          elevated: 'var(--bg-surface-elevated)',
-          sunken: 'var(--bg-surface-sunken)',
+          DEFAULT: withOpacity('--bg-surface'),
+          elevated: withOpacity('--bg-surface-elevated'),
+          sunken: withOpacity('--bg-surface-sunken'),
         },
         glass: {
-          DEFAULT: 'var(--bg-glass)',
-          heavy: 'var(--bg-glass-heavy)',
+          DEFAULT: withOpacity('--bg-glass'),
+          heavy: withOpacity('--bg-glass-heavy'),
         },
         text: {
-          primary: 'var(--text-primary)',
-          secondary: 'var(--text-secondary)',
-          muted: 'var(--text-muted)',
-          inverse: 'var(--text-inverse)',
+          primary: withOpacity('--text-primary'),
+          secondary: withOpacity('--text-secondary'),
+          muted: withOpacity('--text-muted'),
+          inverse: withOpacity('--text-inverse'),
         },
         orange: {
-          action: 'var(--accent-orange)',
-          hover: 'var(--accent-orange-hover)',
-          soft: 'var(--accent-orange-soft)',
-          ember: 'var(--accent-ember-glow)',
-          subtle: 'var(--accent-ember-subtle)',
+          action: withOpacity('--accent-orange'),
+          hover: withOpacity('--accent-orange-hover'),
+          soft: withOpacity('--accent-orange-soft'),
+          ember: withOpacity('--accent-ember-glow'),
+          subtle: withOpacity('--accent-ember-subtle'),
         },
         border: {
-          subtle: 'var(--border-subtle)',
-          hover: 'var(--border-hover)',
-          specular: 'var(--border-specular)',
-          contrast: 'var(--border-mix-contrast)',
+          subtle: withOpacity('--border-subtle'),
+          hover: withOpacity('--border-hover'),
+          specular: withOpacity('--border-specular'),
+          contrast: withOpacity('--border-mix-contrast'),
         },
         mix: {
-          bg: 'var(--mix-anchor-bg)',
-          border: 'var(--mix-anchor-border)',
-          text: 'var(--mix-anchor-text)',
-          muted: 'var(--mix-anchor-muted)',
+          bg: withOpacity('--mix-anchor-bg'),
+          border: withOpacity('--mix-anchor-border'),
+          text: withOpacity('--mix-anchor-text'),
+          muted: withOpacity('--mix-anchor-muted'),
         },
         palette: {
           obsidian: 'var(--palette-obsidian)',
@@ -89,6 +94,6 @@ const config: Config = {
     },
   },
   plugins: [],
-};
+} as unknown as Config;
 
 export default config;

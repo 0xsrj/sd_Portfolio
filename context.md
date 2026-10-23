@@ -68,7 +68,7 @@
 ### 4.2 Decision Boundaries
 | Domain | Owner | Governance Rule |
 | :--- | :--- | :--- |
-| **Code, Architecture & Tech Stack** | **Antigravity (Full Autonomy)** | Full power over TypeScript, Next.js App Router, Tailwind CSS, shadcn/ui (`/components/ui`), Framer Motion, Lenis, Supabase MCP, Vercel/GitHub deployment pipelines, and technical SEO plumbing. |
+| **Code, Architecture & Tech Stack** | **Antigravity (Implementation & Preparation)** | Full power over TypeScript, Next.js App Router, Tailwind CSS, shadcn/ui (`/components/ui`), Framer Motion, Lenis, Supabase MCP, and technical SEO plumbing. Owner approval is required for deployment, deployment-setting changes, and production changes. |
 | **Visual Design & UX Feel** | **Suraj Dhal (Approval Required)** | Layout upgrades, color ratios (Black/White/Grey/Orange), motion feel, and component customizations require explicit preview sign-off. |
 | **Copywriting & Media Assets** | **Suraj Dhal (Approval Required)** | Suraj owns 100% of final text and photography. Temporary demo assets are strictly limited to preview testing and must be replaced before completion. |
 

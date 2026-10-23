@@ -83,10 +83,6 @@
     "@type": "Place",
     "name": "Bhubaneswar, Odisha, India"
   },
-  "sameAs": [
-    "https://github.com/",
-    "https://linkedin.com/"
-  ]
 }
 ```
   - `Article` schema for Case Studies (e.g. Japanese Coffee Culture):

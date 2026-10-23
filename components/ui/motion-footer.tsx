@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Logo, { LogoMark, LinkedInIcon, GitHubIcon, InstagramIcon, WhatsAppIcon, XIcon } from './logo';
+import Logo, { LogoMark, InstagramIcon, WhatsAppIcon, XIcon } from './logo';
 import MagneticButton from './magnetic-button';
 
 const marqueeItems = [
@@ -76,7 +76,7 @@ export default function MotionFooter() {
   return (
     <footer
       ref={footerRef}
-      id="contact"
+      id="site-footer"
       className="relative z-0 min-h-screen overflow-hidden bg-canvas text-text-primary pt-24 pb-12 flex flex-col justify-between selection:bg-orange-action selection:text-white"
     >
       {/* 1. Theme-Adaptive Animated Radiant Aurora Glow */}
@@ -183,18 +183,6 @@ export default function MotionFooter() {
             {/* Real Platform Brand Logos & Direct Connections */}
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
               {[
-                {
-                  name: 'LinkedIn',
-                  href: 'https://linkedin.com',
-                  icon: <LinkedInIcon size={14} className="text-[#0A66C2] transition-transform duration-300 group-hover:scale-110" />,
-                  borderHover: 'hover:border-[#0A66C2]/50',
-                },
-                {
-                  name: 'GitHub',
-                  href: 'https://github.com',
-                  icon: <GitHubIcon size={14} className="text-text-primary transition-transform duration-300 group-hover:scale-110" />,
-                  borderHover: 'hover:border-text-primary/50',
-                },
                 {
                   name: 'Instagram',
                   href: 'https://instagram.com',

@@ -27,7 +27,7 @@ export default function ScrollDepthReveal({
   const scale = useTransform(progress, [0, 1], [0.9, 1]);
   const rotateX = useTransform(progress, [0, 1], [9, 0]);
   const blur = useTransform(progress, [0, 1], [24, 0]);
-  const filter = useTransform(blur, (value) => `blur(${reduceMotion ? 0 : value}px)`);
+  const filter = useTransform(blur, (value) => value <= 0.01 ? 'none' : `blur(${reduceMotion ? 0 : value}px)`);
 
   const style = reduceMotion
     ? { opacity: 1, y: 0, z: 0, scale: 1, rotateX: 0, filter: 'none' }
@@ -38,7 +38,6 @@ export default function ScrollDepthReveal({
       <motion.div
         style={{
           ...style,
-          transformPerspective: 1400,
           transformOrigin: 'center top',
           backfaceVisibility: 'hidden',
         }}

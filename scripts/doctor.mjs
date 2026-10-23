@@ -46,13 +46,14 @@ const vault = readFileSync('components/auth/vault-auth-form.tsx', 'utf8');
 const vaultPage = readFileSync('app/vault/page.tsx', 'utf8');
 check(vault.includes('DEMO DATA') && vaultPage.includes('Prototype'), 'Vault must be explicitly labeled as a prototype.');
 check(!vault.includes('passkey.trim().length >= 4'), 'Vault must not accept arbitrary four-character passkeys.');
-warn(!existsSync('.vscode/mcp.json'), 'No workspace MCP configuration exists; this is intentional until an integration is approved.');
-warn(!existsSync('.github/workflows/check.yml'), 'No CI workflow exists; add one after a Git remote is configured.');
+warn(existsSync('.vscode/mcp.json'), 'No workspace MCP configuration exists; this is intentional until an integration is approved.');
+warn(existsSync('.github/workflows/check.yml'), 'No CI workflow exists; add one after a Git remote is configured.');
 
 try {
-  execFileSync('node', ['scripts/check-themes.mjs'], { stdio: 'ignore' });
-} catch {
-  failures.push('Theme check failed.');
+  execFileSync(process.execPath, ['scripts/check-themes.mjs'], { encoding: 'utf8' });
+} catch (error) {
+  const output = [error.stdout, error.stderr].filter(Boolean).join('\n').trim();
+  failures.push(`Theme check failed${output ? `:\n${output}` : '.'}`);
 }
 
 if (warnings.length) {

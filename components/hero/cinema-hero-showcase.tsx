@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useScroll } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import ScrollDepthReveal from '../ui/scroll-depth-reveal';
-import { LinkedInIcon, GitHubIcon, InstagramIcon } from '../ui/logo';
+import { InstagramIcon } from '../ui/logo';
 
 export default function CinemaHeroShowcase() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -27,6 +27,7 @@ export default function CinemaHeroShowcase() {
 
   // Studio Key Light idle orbit loop (Breathing studio light physics)
   useEffect(() => {
+    if (reduceMotion) return;
     let animId: number;
     const loop = () => {
       const now = performance.now();
@@ -55,7 +56,7 @@ export default function CinemaHeroShowcase() {
     };
     animId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(animId);
-  }, []);
+  }, [reduceMotion]);
 
   // 3D Parallax Mouse Physics
   const mouseX = useMotionValue(0);
@@ -325,15 +326,6 @@ export default function CinemaHeroShowcase() {
             Connect & Verify
           </div>
           <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group glass-panel flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-text-primary hover:border-[#0A66C2]/60 transition-all shadow-sm"
-          >
-            <LinkedInIcon size={14} className="text-[#0A66C2] transition-transform duration-300 group-hover:scale-110" />
-            <span>Suraj Dhal</span>
-          </a>
-          <a
             href="https://instagram.com"
             target="_blank"
             rel="noopener noreferrer"
@@ -342,16 +334,6 @@ export default function CinemaHeroShowcase() {
             <InstagramIcon size={14} className="text-[#E4405F] transition-transform duration-300 group-hover:scale-110" />
             <span>@surajdhal</span>
           </a>
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group glass-panel flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-text-primary hover:border-text-primary/60 transition-all shadow-sm"
-          >
-            <GitHubIcon size={14} className="text-text-primary transition-transform duration-300 group-hover:scale-110" />
-            <span>github.com</span>
-          </a>
-
         </motion.div>
       </div>
 

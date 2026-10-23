@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { createPortal } from "react-dom";
 
 export interface SkillTool {
   id: string;
@@ -75,7 +76,6 @@ export const row1Tools: SkillTool[] = [
           width={28}
           height={28}
           className="h-7 w-7 object-contain select-none filter drop-shadow-[0_2px_8px_rgba(217,119,87,0.35)]"
-          priority
         />
         <span className="font-serif font-bold tracking-tight text-xl md:text-2xl text-text-primary">Claude</span>
       </div>
@@ -138,7 +138,6 @@ export const row1Tools: SkillTool[] = [
           width={32}
           height={28}
           className="h-7 w-auto object-contain select-none filter drop-shadow-[0_2px_8px_rgba(255,120,42,0.35)]"
-          priority
         />
         <span className="font-bold tracking-tight text-xl md:text-2xl text-text-primary">Antigravity</span>
       </div>
@@ -162,7 +161,6 @@ export const row1Tools: SkillTool[] = [
           width={28}
           height={28}
           className="h-7 w-7 rounded-lg object-contain select-none shadow-[0_2px_8px_rgba(38,111,206,0.35)]"
-          priority
         />
         <span className="font-semibold tracking-tight text-xl text-text-primary">Gemini</span>
       </div>
@@ -205,7 +203,6 @@ export const row1Tools: SkillTool[] = [
           width={28}
           height={28}
           className="h-7 w-auto object-contain select-none filter drop-shadow-[0_2px_8px_rgba(255,87,34,0.4)]"
-          priority
         />
         <span className="font-bold tracking-tight text-xl text-text-primary">Lovable</span>
       </div>
@@ -229,7 +226,6 @@ export const row1Tools: SkillTool[] = [
           width={28}
           height={28}
           className="h-7 w-auto object-contain select-none filter drop-shadow-[0_2px_8px_rgba(255,255,255,0.3)]"
-          priority
         />
         <span className="font-bold tracking-tight text-xl text-text-primary">Grok</span>
       </div>
@@ -253,7 +249,6 @@ export const row1Tools: SkillTool[] = [
           width={38}
           height={28}
           className="h-7 w-auto object-contain select-none filter drop-shadow-[0_2px_8px_rgba(200,255,0,0.35)]"
-          priority
         />
         <span className="font-bold tracking-tight text-xl text-text-primary">openrouter</span>
       </div>
@@ -277,7 +272,6 @@ export const row1Tools: SkillTool[] = [
           width={30}
           height={28}
           className="h-7 w-auto object-contain select-none filter drop-shadow-[0_2px_8px_rgba(255,210,30,0.35)]"
-          priority
         />
         <span className="font-bold tracking-tight text-xl text-text-primary">Hugging Face</span>
       </div>
@@ -413,7 +407,6 @@ export const row2Tools: SkillTool[] = [
           width={76}
           height={28}
           className="h-7 w-auto object-contain select-none filter drop-shadow-[0_2px_10px_rgba(0,196,204,0.35)]"
-          priority
         />
       </div>
     ),
@@ -436,7 +429,6 @@ export const row2Tools: SkillTool[] = [
           width={30}
           height={28}
           className="h-7 w-auto object-contain select-none filter drop-shadow-[0_2px_8px_rgba(66,133,244,0.35)]"
-          priority
         />
         <span className="font-bold tracking-tight text-xl text-text-primary">Google Business</span>
       </div>
@@ -503,7 +495,6 @@ export const row2Tools: SkillTool[] = [
           width={28}
           height={28}
           className="h-7 w-auto object-contain select-none filter drop-shadow-[0_2px_8px_rgba(16,124,65,0.4)]"
-          priority
         />
         <span className="font-bold tracking-tight text-xl text-text-primary">Excel</span>
       </div>
@@ -548,7 +539,6 @@ export const row2Tools: SkillTool[] = [
           width={122}
           height={28}
           className="h-7 w-auto object-contain select-none filter drop-shadow-[0_2px_10px_rgba(245,78,0,0.35)]"
-          priority
         />
       </div>
     ),
@@ -571,7 +561,6 @@ export const row2Tools: SkillTool[] = [
           width={28}
           height={28}
           className="h-7 w-7 rounded-lg object-contain select-none filter drop-shadow-[0_2px_8px_rgba(5,74,218,0.4)]"
-          priority
         />
         <span className="font-extrabold tracking-tight text-xl text-text-primary">
           <span className="text-[#FF7A00]">a</span>hrefs
@@ -616,7 +605,6 @@ export const row2Tools: SkillTool[] = [
           width={84}
           height={28}
           className="h-7 w-auto object-contain select-none filter drop-shadow-[0_2px_8px_rgba(0,160,223,0.35)]"
-          priority
         />
       </div>
     ),
@@ -647,6 +635,40 @@ export const skillTools: SkillTool[] = [...row1Tools, ...row2Tools];
 
 export default function SkillsLogoShowcase() {
   const [selectedTool, setSelectedTool] = useState<SkillTool | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeModalRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!selectedTool) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedTool(null);
+        return;
+      }
+      if (event.key !== 'Tab' || !modalRef.current) return;
+      const focusable = Array.from(modalRef.current.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'));
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    closeModalRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      previousFocus?.focus();
+    };
+  }, [selectedTool]);
 
   const renderMarqueeRow = (tools: SkillTool[], rowPrefix: string) =>
     Array.from({ length: 3 }, (_, copyIndex) => (
@@ -764,7 +786,8 @@ export default function SkillsLogoShowcase() {
       </div>
 
       {/* 3. Interactive Tool Evidence Modal */}
-      <AnimatePresence>
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
         {selectedTool && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
             <motion.div
@@ -776,6 +799,10 @@ export default function SkillsLogoShowcase() {
             />
 
             <motion.div
+              ref={modalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="selected-tool-title"
               initial={{ scale: 0.94, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.94, opacity: 0, y: 16 }}
@@ -788,6 +815,7 @@ export default function SkillsLogoShowcase() {
                 </span>
 
                 <button
+                  ref={closeModalRef}
                   type="button"
                   onClick={() => setSelectedTool(null)}
                   className="rounded-full p-2 text-text-muted hover:text-text-primary hover:bg-surface-sunken transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-action"
@@ -804,7 +832,7 @@ export default function SkillsLogoShowcase() {
                   {selectedTool.icon}
                 </div>
                 <div>
-                  <h3 className="text-xl font-black tracking-tight text-text-primary">
+                  <h3 id="selected-tool-title" className="text-xl font-black tracking-tight text-text-primary">
                     {selectedTool.name}
                   </h3>
                   <p className="text-xs font-medium text-orange-action">
@@ -837,7 +865,9 @@ export default function SkillsLogoShowcase() {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+        </AnimatePresence>,
+        document.body,
+      )}
     </section>
   );
 }

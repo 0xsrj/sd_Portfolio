@@ -1,5 +1,5 @@
 import GlassFolderShowcase from '../components/projects/glass-folder-showcase';
-import { LinkedInIcon, GitHubIcon, InstagramIcon } from '../components/ui/logo';
+import { InstagramIcon } from '../components/ui/logo';
 import MotionFooter from '../components/ui/motion-footer';
 import PhotoBooth from '../components/ui/photo-booth';
 import CinemaHeroShowcase from '../components/hero/cinema-hero-showcase';
@@ -351,40 +351,6 @@ export default function HomePage() {
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <MagneticButton strength={0.2}>
-                    <a
-                      href="https://linkedin.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group relative overflow-hidden inline-flex items-center gap-2 rounded-full bg-[#0A66C2] px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:opacity-95 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2] ring-offset-2 ring-offset-canvas transition-all"
-                    >
-                      <LinkedInIcon size={14} className="text-white transition-transform duration-300 group-hover:scale-110" />
-                      <span className="relative inline-flex flex-col overflow-hidden h-[1.3em]">
-                        <span className="transition-transform duration-300 ease-out group-hover:-translate-y-full">LinkedIn Profile</span>
-                        <span className="absolute inset-0 transition-transform duration-300 ease-out translate-y-full group-hover:translate-y-0 text-white font-bold">
-                          LinkedIn Profile
-                        </span>
-                      </span>
-                    </a>
-                  </MagneticButton>
-
-                  <MagneticButton strength={0.2}>
-                    <a
-                      href="https://github.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group relative overflow-hidden inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-5 py-2.5 text-xs font-semibold text-text-primary hover:border-text-primary/60 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-action ring-offset-2 ring-offset-canvas transition-all shadow-sm"
-                    >
-                      <GitHubIcon size={14} className="text-text-primary transition-transform duration-300 group-hover:scale-110" />
-                      <span className="relative inline-flex flex-col overflow-hidden h-[1.3em]">
-                        <span className="transition-transform duration-300 ease-out group-hover:-translate-y-full">GitHub</span>
-                        <span className="absolute inset-0 transition-transform duration-300 ease-out translate-y-full group-hover:translate-y-0 text-text-primary font-bold">
-                          GitHub
-                        </span>
-                      </span>
-                    </a>
-                  </MagneticButton>
-
                   <MagneticButton strength={0.2}>
                     <a
                       href="https://instagram.com"
