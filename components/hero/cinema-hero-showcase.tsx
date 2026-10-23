@@ -5,11 +5,28 @@ import Image from 'next/image';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useScroll } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import ScrollDepthReveal from '../ui/scroll-depth-reveal';
-import { InstagramIcon } from '../ui/logo';
+import { SpecSheetLeft, SpecSheetRight, SpecSheetStrip } from './hero-spec-sheet';
+import HeroModel360, { HERO_MODEL_SRC } from './hero-model-360';
+
+// Depth layers behind the portrait, nearest first. The last one is a faint orange rim.
+const PORTRAIT_DEPTH = [
+  { z: 3, color: '#1C2028' },
+  { z: 6, color: '#191C23' },
+  { z: 9, color: '#16191F' },
+  { z: 12, color: '#13161B' },
+  { z: 15, color: '#111317' },
+  { z: 18, color: '#0F1114' },
+  { z: 21, color: '#0D0F12' },
+  { z: 26, color: 'rgba(255, 120, 42, 0.32)', blur: 3 },
+];
 
 export default function CinemaHeroShowcase() {
   const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+
+  // 3D Parallax Mouse Physics
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
   const currentBackdrop = { bg: '#0A0C0F', glow: 'rgba(255, 120, 42, 0.22)' };
 
   // Studio Key Light Coordinates & Silhouette Shadow Offsets
@@ -47,6 +64,9 @@ export default function CinemaHeroShowcase() {
 
         const dx = (targetX - w / 2) / (w / 2);
         const dy = (targetY - h / 2) / (h / 2);
+        // Gentle idle sway so the portrait's 3D depth stays visible without a cursor.
+        mouseX.set(0.2 * Math.cos(t));
+        mouseY.set(0.08 * Math.sin(t * 1.3));
         setShadowPos({
           sx: -dx * 32,
           sy: -dy * 14 + 6,
@@ -56,11 +76,7 @@ export default function CinemaHeroShowcase() {
     };
     animId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(animId);
-  }, [reduceMotion]);
-
-  // 3D Parallax Mouse Physics
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  }, [reduceMotion, mouseX, mouseY]);
 
   // Smooth dampening springs
   const springConfig = { damping: 26, stiffness: 170, mass: 0.25 };
@@ -69,6 +85,10 @@ export default function CinemaHeroShowcase() {
 
   // Parallax layer depths (Background typography & specular glare only)
   const textTranslateX = useTransform(smoothX, [-0.5, 0.5], [-35, 35]);
+
+  // 3D cutout tilt: the portrait pivots on its base like a standee.
+  const portraitTiltY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const portraitTiltX = useTransform(smoothY, [-0.5, 0.5], [3.5, -3.5]);
 
   const glareX = useTransform(smoothX, [-0.5, 0.5], ['0%', '100%']);
   const glareY = useTransform(smoothY, [-0.5, 0.5], ['0%', '100%']);
@@ -90,6 +110,15 @@ export default function CinemaHeroShowcase() {
   const bloomScale = useTransform(scrollProgress, [0, 1], [0.82, 1.12]);
   const bloomOpacity = useTransform(scrollProgress, [0, 0.55, 1], [0.16, 0.26, 0.42]);
   const scrollMotion = (value: typeof silhouetteY) => (reduceMotion ? 0 : value);
+
+  // Headline depth scroll: the headline lags the page at 0.75x, so the portrait (z-20)
+  // slides in front of it on the way down and it rises back out from behind on the way up.
+  const { scrollY } = useScroll();
+  const headlineScroll = useSpring(scrollY, springConfig);
+  const headlineY = useTransform(headlineScroll, [0, 560], [0, 420], { clamp: true });
+  const headlineScale = useTransform(headlineScroll, [0, 560], [1, 0.94], { clamp: true });
+  const headlineOpacity = useTransform(headlineScroll, [0, 560], [1, 0.4], { clamp: true });
+  const sideY = useTransform(headlineScroll, [0, 560], [0, -36], { clamp: true });
   const portraitFilter = useTransform(portraitBlur, (value) => `blur(${reduceMotion ? 0 : value}px)`);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -143,9 +172,9 @@ export default function CinemaHeroShowcase() {
         <motion.div
           className={cn(
             "pointer-events-none absolute inset-x-4 top-8 bottom-0 z-0 overflow-hidden border-y border-white/[0.08] sm:inset-x-6 lg:inset-x-10",
-            "[background-size:24px_24px]",
-            "[background-position:12px_12px]",
-            "[background-image:radial-gradient(rgba(212,212,212,0.7)_1.2px,transparent_1.2px)]",
+            "[background-size:14px_14px]",
+            "[background-position:7px_7px]",
+            "[background-image:radial-gradient(rgba(212,212,212,0.55)_0.85px,transparent_0.85px)]",
             "opacity-60",
             "will-change-transform"
           )}
@@ -192,7 +221,7 @@ export default function CinemaHeroShowcase() {
         <motion.div
           initial={reduceMotion ? false : {
             opacity: 0,
-            y: 46,
+            y: 170,
             scale: 0.985,
             filter: 'blur(14px)',
             rotateX: 5,
@@ -205,6 +234,9 @@ export default function CinemaHeroShowcase() {
           <motion.div
             style={{
               x: textTranslateX,
+              y: reduceMotion ? 0 : headlineY,
+              scale: reduceMotion ? 1 : headlineScale,
+              opacity: reduceMotion ? 1 : headlineOpacity,
               transformStyle: 'preserve-3d',
             }}
             className="flex flex-col items-center justify-center"
@@ -305,42 +337,83 @@ export default function CinemaHeroShowcase() {
               }}
               className="flex items-end justify-center self-end origin-bottom leading-none"
             >
-              <Image
-                src="/assets/images/suraj-dhal-cutout-cropped.png"
-                alt="Suraj Dhal — Business, Technology & Digital Growth"
-                width={682}
-                height={1024}
-                priority
-                className="block h-[420px] sm:h-[520px] md:h-[640px] lg:h-[720px] xl:h-[760px] w-auto self-end object-contain object-bottom drop-shadow-[0_40px_90px_rgba(0,0,0,0.85)] select-none pointer-events-none"
-              />
+              {HERO_MODEL_SRC ? (
+                <HeroModel360
+                  src={HERO_MODEL_SRC}
+                  posterSrc="/assets/images/suraj-dhal-cutout-cropped.png"
+                  alt="Suraj Dhal — Business, Technology & Digital Growth"
+                  className="h-[420px] sm:h-[520px] md:h-[640px] lg:h-[720px] xl:h-[760px] aspect-[4/5]"
+                />
+              ) : (
+                <motion.div
+                  style={{
+                    rotateY: reduceMotion ? 0 : portraitTiltY,
+                    rotateX: reduceMotion ? 0 : portraitTiltX,
+                    transformPerspective: 1400,
+                    transformStyle: 'preserve-3d',
+                    transformOrigin: '50% 100%',
+                    willChange: reduceMotion ? 'auto' : 'transform',
+                  }}
+                  className="relative flex items-end justify-center self-end leading-none"
+                >
+                  {/* Extruded body: stacked silhouettes give the cutout a solid edge when it turns. */}
+                  {PORTRAIT_DEPTH.map((layer) => (
+                    <span
+                      key={layer.z}
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        transform: `translateZ(${-layer.z}px)`,
+                        background: layer.color,
+                        filter: layer.blur ? `blur(${layer.blur}px)` : undefined,
+                        WebkitMaskImage: 'url("/assets/images/suraj-dhal-cutout-cropped.png")',
+                        WebkitMaskRepeat: 'no-repeat',
+                        WebkitMaskPosition: 'center bottom',
+                        WebkitMaskSize: 'contain',
+                        maskImage: 'url("/assets/images/suraj-dhal-cutout-cropped.png")',
+                        maskRepeat: 'no-repeat',
+                        maskPosition: 'center bottom',
+                        maskSize: 'contain',
+                      }}
+                    />
+                  ))}
+                <Image
+                  src="/assets/images/suraj-dhal-cutout-cropped.png"
+                  alt="Suraj Dhal — Business, Technology & Digital Growth"
+                  width={682}
+                  height={1024}
+                  priority
+                  style={{ transform: 'translateZ(0px)' }}
+                  className="relative block h-[420px] sm:h-[520px] md:h-[640px] lg:h-[720px] xl:h-[760px] w-auto self-end object-contain object-bottom drop-shadow-[0_40px_90px_rgba(0,0,0,0.85)] select-none pointer-events-none"
+                />
+                </motion.div>
+              )}
             </motion.div>
           </motion.div>
         </div>
 
-        {/* C. Left Floating Direct Social Links (Desktop) */}
-        <motion.div
-          style={{ translateZ: 85 }}
-          className="hidden xl:flex absolute left-12 top-1/2 -translate-y-1/2 z-30 flex-col items-start gap-2.5"
+        {/* C. Spec-sheet annotations in the side columns (xl+). Each column is ~22% of the stage. */}
+        <motion.aside
+          aria-label="About Suraj"
+          style={{ y: reduceMotion ? 0 : sideY }}
+          className="hidden xl:block absolute left-10 2xl:left-14 top-[38%] z-30 w-[17rem] 2xl:w-[19rem]"
         >
-          <div className="text-[10px] font-bold uppercase tracking-widest text-text-muted mb-0.5">
-            Connect & Verify
-          </div>
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group glass-panel flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-text-primary hover:border-[#E4405F]/60 transition-all shadow-sm"
-          >
-            <InstagramIcon size={14} className="text-[#E4405F] transition-transform duration-300 group-hover:scale-110" />
-            <span>@surajdhal</span>
-          </a>
-        </motion.div>
+          <SpecSheetLeft />
+        </motion.aside>
+        <motion.aside
+          aria-label="Record"
+          style={{ y: reduceMotion ? 0 : sideY }}
+          className="hidden xl:block absolute right-10 2xl:right-14 top-[38%] z-30 w-[17rem] 2xl:w-[19rem]"
+        >
+          <SpecSheetRight />
+        </motion.aside>
       </div>
 
       {/* 3. Story, interests, and journey: grouped after the portrait for a clear reading sequence. */}
       <ScrollDepthReveal className="relative z-30 w-full">
       <footer className="relative w-full border-t border-border-subtle bg-surface/90 px-5 py-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:px-8 sm:py-10 lg:px-12 lg:py-12">
         <div className="mx-auto grid max-w-7xl gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(17rem,0.75fr)]">
+          <SpecSheetStrip className="border-b border-border-subtle pb-8 lg:col-span-2 xl:hidden" />
           <div>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-orange-action sm:text-xs">
               The story so far

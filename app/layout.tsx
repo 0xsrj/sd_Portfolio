@@ -51,7 +51,6 @@ const personSchema = {
   name: 'Suraj Dhal',
   url: 'https://surajdhal.com',
   image: 'https://surajdhal.com/assets/images/suraj-dhal-portrait.jpg',
-  jobTitle: 'Digital Marketer & Prompt Engineer',
   worksFor: {
     '@type': 'Organization',
     name: 'Surajdhal.com',

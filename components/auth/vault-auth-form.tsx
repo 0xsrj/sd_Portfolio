@@ -244,9 +244,7 @@ export default function VaultAuthForm() {
 {`{
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "Suraj Dhal",
-  "jobTitle": "Digital Marketer & Prompt Engineer",
-  "jobTitle": "Digital Marketer & Prompt Engineer"
+  "name": "Suraj Dhal"
 }`}
               </pre>
             </div>

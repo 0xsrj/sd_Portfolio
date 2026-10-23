@@ -1,9 +1,14 @@
 import type { Config } from 'tailwindcss';
 
-const withOpacity = (token: string) => ({ opacityValue }: { opacityValue?: string }) =>
-  opacityValue === undefined
-    ? `var(${token})`
-    : `color-mix(in srgb, var(${token}) ${Number(opacityValue) * 100}%, transparent)`;
+// Tailwind passes either a number ("0.5" from `/50`) or a CSS variable such as
+// "var(--tw-bg-opacity)" for classes without a modifier. Number() on the variable
+// yields NaN and an invalid colour, so non-numeric values go through calc().
+const withOpacity = (token: string) => ({ opacityValue }: { opacityValue?: string }) => {
+  if (opacityValue === undefined) return `var(${token})`;
+  const numeric = Number(opacityValue);
+  const percent = Number.isNaN(numeric) ? `calc(${opacityValue} * 100%)` : `${numeric * 100}%`;
+  return `color-mix(in srgb, var(${token}) ${percent}, transparent)`;
+};
 
 const config = {
   darkMode: ['class', '[data-theme="dark"]'],
