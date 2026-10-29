@@ -1,0 +1,273 @@
+# Surajdhal.com — Full Site Text
+
+> Plain-text compilation of every public page on https://surajdhal.com for AI retrieval. Index: https://surajdhal.com/llms.txt
+
+Generated: 2026-10-23
+
+---
+
+# Suraj Dhal — Digital Marketer & AI Systems Builder
+
+URL: https://surajdhal.com/
+
+SURAJ DHAL Business · Technology · Digital Growth About Work Contact Available
+Sign in Menu
+
+## Beyond the blueprint.
+from early sketches to living, breathing digital systems.
+Connect & Verify
+@surajdhal
+The story so far
+Looking back, the best part of the journey hasn't just been having ideas—it's been outgrowing the old ones. What began as a fascination with business and storytelling quickly collided with technology, AI, and design. I don't just want to plan the strategy; I want to understand the philosophy behind it, build the engine, and watch it solve a real problem.
+At the intersection
+- Business & Strategy
+- Tech & AI
+- Philosophy & Exploration
+The journey
+It all began with a curiosity to explore everything—and that curiosity is still taking me somewhere new.
+- 0 1 Commerce background →
+- 0 2 Early career in digital marketing →
+- 0 3 Building for tech & AI-based systems
+
+### Tools & Platforms Powering My Work
+Tools spanning AI coding systems, cloud infrastructure, full-stack frameworks, and growth strategy.
+Vercel
+GitHub
+Claude
+supabase
+OpenAI
+Antigravity
+Gemini
+Cursor
+Lovable
+Grok
+openrouter
+Hugging Face
+.dev
+Framer
+Vercel
+GitHub
+Claude
+supabase
+OpenAI
+Antigravity
+Gemini
+Cursor
+Lovable
+Grok
+openrouter
+Hugging Face
+.dev
+Framer
+Vercel
+GitHub
+Claude
+supabase
+OpenAI
+Antigravity
+Gemini
+Cursor
+Lovable
+Grok
+openrouter
+Hugging Face
+.dev
+Framer
+Figma
+VS Code
+Wispr Flow
+Google Business
+Meta Business Suite
+HubSpot
+Excel
+Power BI
+a hrefs
+SEMrush
+Screaming Frog
+Figma
+VS Code
+Wispr Flow
+Google Business
+Meta Business Suite
+HubSpot
+Excel
+Power BI
+a hrefs
+SEMrush
+Screaming Frog
+Figma
+VS Code
+Wispr Flow
+Google Business
+Meta Business Suite
+HubSpot
+Excel
+Power BI
+a hrefs
+SEMrush
+Screaming Frog
+01 / Introduction & Background
+
+### A little about what I do
+Business, technology, and the work of turning ideas into reality.
+I'm Suraj Dhal, with an interest in business, technology, digital growth, and solving practical problems. I like understanding how things work, finding ways to improve them, and taking an idea from the planning stage to something people can actually use.
+The thing is, I've never wanted to limit myself to just one area. Business research has taught me to look beyond a list of names and numbers. Digital marketing has shown me how much goes into building an online presence. Working on websites has introduced me to a different side of problem-solving, where an idea needs structure, planning, and execution before it becomes something real.
+I've had the opportunity to work on projects involving research, marketing recommendations, SEO strategy, and building academic profile websites. Each project has given me a different perspective on how to approach a problem and work towards a practical outcome.
+I'm still figuring out where all these interests will take me, and that's something I enjoy about the process. I want to learn how businesses operate, understand the role technology can play in their growth, and develop the ability to contribute across different stages of a project—from understanding the requirement to delivering the work.
+“I don't have everything figured out, and I don't think I need to pretend otherwise. I'm building my skills through practical work, learning from the projects I take on, and becoming more deliberate about the kind of problems I want to solve.”
+— Suraj Dhal
+03 / Focus Areas
+
+### What I'm interested in
+The four domains where I focus my reading, analytical thinking, and practical building.
+01 Strategy
+
+#### Business and MSMEs
+I'm interested in how businesses find customers, manage their operations, identify opportunities, and make better decisions. I want to understand the challenges growing businesses face and how practical, well-thought-out solutions can help them move forward.
+02 Organic Reach
+
+#### Digital growth and marketing
+My experience with SEO and content planning has given me an understanding of the work involved in building an online presence. I'm interested in how research, useful content, and a clear strategy come together to support business goals.
+03 Engineering
+
+#### Technology and website development
+Building websites has given me an opportunity to work through a different kind of problem: taking information, understanding its purpose, planning how it should be presented, and turning that plan into a working website. I'm interested in learning more about development, automation, and tools that make building useful digital products accessible.
+04 Impact
+
+#### Education and EdTech
+My interest in business and technology has also made education an area I want to explore further. I'm curious about how better systems, accessible information, and thoughtfully designed digital solutions can support educational institutions and the people they serve.
+03 / Case Studies & Deliverables
+
+### Selected Work
+Turning business problems into structured, practical solutions. A selection of projects reflecting how I approach, structure, and deliver work.
+SEO & Growth Strategy scaleOXpert · 5-Stage System
+5-Stage SEO Framework Detect → Diagnose → Prescribe
+Content Strategy & Keywords Intent Mapping & Plan
+Technical SEO Recommendations Structure & Search Visibility
+Web Development Independent Portfolio Project
+Dr Sunil Kumar Dhal Portal Antigravity & Claude Code
+Dr Sharanika Dhal Portal Domain & Site Security Setup
+PRD & TRD Documentation.md Structured Markdown Docs
+Next.js Semantic Core Sub-Second Fast Loading
+02 · STRATEGY
+
+#### SEO & Content Improvement Strategy
+scaleOXpert · SEO Strategy · Content Planning · Optimization
+5-Stage Framework
+
+##### The Problem
+The website faced several SEO and content challenges, including concerns around site structure, keyword targeting, title tags, meta descriptions, and generic AI-generated content that was not meeting the required standard for search visibility.
+
+##### The 5-Stage Problem-Solving Framework
+1. Detect: Identify technical, editorial, and optimization issues.
+2. Diagnose: Investigate root causes behind the performance gaps.
+3. Prescribe: Recommend changes targeting underlying mechanisms.
+4. Validate: Review technical soundness and editorial usefulness.
+5. Measure: Define how search and business outcomes are tracked.
+
+##### My Contribution & Tools
+I independently managed the documented setup and strategy work, consolidating recommendations, priorities, suggestions, and the working plan into a structured Excel dashboard for the client.
+Google Keyword Planner Rank Math Google PageSpeed Insights Moz Link Explorer Google Business Profile
+What this demonstrates: SEO analysis, content strategy, structured problem-solving, and documented client frameworks.
+02 · ACADEMIC PORTFOLIO
+
+#### Dr Sunil Kumar Dhal
+Academic Profile Website · Requirements Planning
+
+##### The Problem
+Academic information needs to be organized in a clear, accessible format. The objective was to transform academic data into a comprehensive website guiding visitors to publications and providing a centralized reference for academic and CV purposes.
+
+##### Tools & Structured Docs
+Antigravity Claude Code Codex prd.md trd.md design.md architecture.md
+Contribution: Designed and built independently using structured documentation.
+03 · ACADEMIC PORTFOLIO
+
+#### Dr Sharanika Dhal
+Academic Profile Website · Domain Setup · Site Security
+
+##### The Problem
+Academic information needed to be brought together in a comprehensive website that made information easier to navigate and provided a centralized reference for academic and CV-related purposes.
+
+##### Tools & Infrastructure
+Antigravity Claude Code Codex Domain Setup SSL/Security Markdown Specs
+Contribution: Independently designed and built, including domain setup and site security.
+04 / Methodology & Values
+
+### How I approach my work
+Understanding the problem before jumping into a solution.
+01 / DIAGNOSE FIRST
+
+#### Understand the Problem
+I prefer understanding the problem before jumping into a solution. A task may look straightforward at first, but the details often determine whether the final work is actually useful.
+02 / STRUCTURE STEPS
+
+#### Break Requirements Down
+I like breaking complicated requirements into smaller steps, keeping the work organized, and documenting decisions so that the process is easier to follow. I'm also comfortable exploring unfamiliar tools and learning what I need to complete a task.
+03 / PRACTICAL OUTCOME
+
+#### Purposeful Execution
+For me, getting something done is important, but understanding why it needs to be done and whether the result serves its purpose matters just as much. I aim to connect requirements with a clear process and a practical deliverable.
+05 / Collaboration & Forward Vision
+
+### What's next?
+I'm continuing to explore the space between business and technology, building on what I've learned through research, marketing, and website development. I want to take on projects that challenge me to think more carefully, work with different people, and understand how ideas can become useful solutions. I'm particularly interested in opportunities where business understanding, practical execution, and technology come together.
+There is still a lot I want to learn, and I'd like my work to reflect that progress over time. This website is where I bring those experiences together—not as a finished story, but as a record of what I'm working on, what I'm learning, and what I hope to build next.
+
+#### Let's connect
+If you're working on an interesting project, exploring a business idea, or simply enjoy conversations about business and technology, I'd be happy to connect. I'm always open to learning from others, exchanging ideas, and finding opportunities to work on something worthwhile.
+Instagram Instagram
+Tier 1 • Authentic Media
+
+### Creator Photo Booth
+Verified authentic photography of Suraj Dhal — zero synthetic slop, 100% authentic capture.
+Formal Identity Creative Focus Editorial Pro
+Zero AI Slop Verified
+
+##### Executive Studio Portrait
+Formal executive portrait for strategic client advisory, academic credentials, and official corporate identity.
+Bhubaneswar • Studio
+All Verified Captures
+Executive Studio Portrait Formal Identity Authentic Human Media
+Cinematic Widescreen Creative Focus Authentic Human Media
+Obsidian Monochrome Editorial Pro Authentic Human Media
+Growth Strategy
+Technical SEO Architecture
+Supabase Multi-Tenant RLS
+LLM Prompt Engineering
+Core Web Vitals 100%
+Apple Pro Glassmorphism
+Organic Search Funnels
+Bhubaneswar • Bengaluru
+Growth Strategy
+Technical SEO Architecture
+Supabase Multi-Tenant RLS
+LLM Prompt Engineering
+Core Web Vitals 100%
+Apple Pro Glassmorphism
+Organic Search Funnels
+Bhubaneswar • Bengaluru
+Growth Strategy
+Technical SEO Architecture
+Supabase Multi-Tenant RLS
+LLM Prompt Engineering
+Core Web Vitals 100%
+Apple Pro Glassmorphism
+Organic Search Funnels
+Bhubaneswar • Bengaluru
+Suraj Dhal
+Digital Marketer & AI Systems Builder
+Bridging digital growth strategy with modern AI application architecture and crafting thoughtful web experiences.
+⚡ Certified Digital Marketer 📍 Bhubaneswar, Odisha
+Strategic Collaboration
+
+#### Let's Build High-Value Systems.
+Start a Conversation ↗ Start a Conversation ↗
+Community Sign In
+Vault
+Instagram
+WhatsApp
+X
+
+### Suraj Dhal
+© 2026 Surajdhal.com.
+Core Web Vitals Optimal (100) | AEO/SERP Verified

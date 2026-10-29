@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareMeta } from '../lib/share-meta';
 import Logo from '../../components/ui/logo';
 import SignInForm from '../../components/auth/sign-in-form';
 import ScrollDepthReveal from '../../components/ui/scroll-depth-reveal';
@@ -6,6 +7,12 @@ import ScrollDepthReveal from '../../components/ui/scroll-depth-reveal';
 export const metadata: Metadata = {
   title: 'Sign In Prototype — Suraj Dhal Platform Gateway',
   description: 'Prototype sign-in gateway for planned community features and the future Suraj Dhal command center. No production session is created.',
+  ...shareMeta(
+    'Sign In Prototype — Suraj Dhal Platform Gateway',
+    'Prototype sign-in gateway for planned community features on Surajdhal.com.',
+    '/sign-in',
+    'Sign In',
+  ),
   robots: {
     index: false,
     follow: false,

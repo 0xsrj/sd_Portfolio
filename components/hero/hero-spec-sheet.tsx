@@ -3,8 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { animate, useInView, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { SOCIAL_LINKS, type SocialProfile } from '@/lib/social-links';
-import { GitHubIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from '../ui/logo';
+import { SocialIcon, type SocialPlatform } from '../ui/social-icon';
 
 /*
  * Spec-sheet cards that flank the hero portrait.
@@ -92,57 +91,27 @@ function Leader({ side }: { side: 'left' | 'right' }) {
   );
 }
 
-const SOCIAL_ICON: Record<SocialProfile['id'], React.ReactNode> = {
-  instagram: <InstagramIcon size={16} />,
-  whatsapp: <WhatsAppIcon size={16} />,
-  linkedin: <LinkedInIcon size={16} />,
-  github: <GitHubIcon size={16} />,
-};
+const CONNECT_PLATFORMS: { id: SocialPlatform; name: string }[] = [
+  { id: 'google', name: 'Google' },
+  { id: 'github', name: 'GitHub' },
+  { id: 'linkedin', name: 'LinkedIn' },
+  { id: 'facebook', name: 'Facebook' },
+];
 
-/** Social buttons: idle, hover lift, pressed squish, orange focus ring, and a disabled state for missing links. */
-// Production only lists profiles that have a link; development also shows the missing ones
-// (disabled) as a reminder to fill in lib/social-links.ts.
-const VISIBLE_SOCIALS = SOCIAL_LINKS.filter((profile) => profile.href || process.env.NODE_ENV !== 'production');
-
-function SocialLinks({ compact = false }: { compact?: boolean }) {
-  const columns = compact ? 'max-w-xs grid-cols-4' : VISIBLE_SOCIALS.length > 1 ? 'grid-cols-2' : 'grid-cols-1';
+function SocialLinks() {
   return (
-    <ul className={cn('grid gap-2', columns)} aria-label="Social profiles">
-      {VISIBLE_SOCIALS.map((profile) => {
-        const base =
-          'flex items-center justify-center gap-2 rounded-xl border border-border-subtle bg-surface-elevated/60 px-3 py-2.5 text-text-secondary transition-[transform,color,border-color,background-color] duration-200';
-        const label = <span className="font-mono text-[10px] uppercase tracking-[0.1em]">{profile.name}</span>;
-        return (
-          <li key={profile.id}>
-            {profile.href ? (
-              <a
-                href={profile.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={profile.name}
-                className={cn(
-                  base,
-                  'hover:-translate-y-0.5 hover:border-orange-action/50 hover:bg-surface-elevated hover:text-text-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-action',
-                )}
-              >
-                {SOCIAL_ICON[profile.id]}
-                {!compact && label}
-              </a>
-            ) : (
-              <span
-                role="link"
-                aria-disabled="true"
-                aria-label={`${profile.name} (link not added yet)`}
-                title="Link not added yet"
-                className={cn(base, 'cursor-not-allowed opacity-50')}
-              >
-                {SOCIAL_ICON[profile.id]}
-                {!compact && label}
-              </span>
-            )}
-          </li>
-        );
-      })}
+    <ul className="grid grid-cols-4 gap-2.5" aria-label="Social platforms">
+      {CONNECT_PLATFORMS.map((platform) => (
+        <li key={platform.id}>
+          <span
+            role="img"
+            aria-label={platform.name}
+            className="flex aspect-[1.25] min-h-12 items-center justify-center rounded-2xl border border-border-subtle bg-surface-elevated/60 transition-colors hover:border-orange-action/40"
+          >
+            <SocialIcon platform={platform.id} size={28} />
+          </span>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -243,7 +212,7 @@ export function SpecSheetStrip({ className }: { className?: string }) {
           <p className="mt-1 text-sm text-text-secondary">Worked as Digital Marketer &amp; AI-Based Tech Builder</p>
           <p className="mt-2 font-mono text-[11px] text-text-muted">{BASE.place} · {BASE.coords}</p>
         </div>
-        <SocialLinks compact />
+        <SocialLinks />
       </article>
       <article className={cn(cardClass, 'grid content-start gap-3')}>
         <div>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareMeta } from '../lib/share-meta';
 import Logo from '../../components/ui/logo';
 import VaultAuthForm from '../../components/auth/vault-auth-form';
 import ScrollDepthReveal from '../../components/ui/scroll-depth-reveal';
@@ -6,6 +7,12 @@ import ScrollDepthReveal from '../../components/ui/scroll-depth-reveal';
 export const metadata: Metadata = {
   title: 'Vault Prototype — Suraj Dhal Command Center',
   description: 'Visual prototype for the future private Suraj Dhal command center. This demo has no server-side authentication and is not production-secure.',
+  ...shareMeta(
+    'Vault Prototype — Suraj Dhal Command Center',
+    'Visual prototype for the future private Suraj Dhal command center.',
+    '/vault',
+    'The Vault',
+  ),
   robots: {
     index: false,
     follow: false,

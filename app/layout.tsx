@@ -11,7 +11,23 @@ const poppins = Poppins({
   display: 'swap',
 });
 
+// Set these in .env.local / Vercel env; tags are omitted while unset.
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+const bingVerification = process.env.BING_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
+  robots: {
+    index: true,
+    follow: true,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    'max-video-preview': -1,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
+  verification: {
+    ...(googleVerification && { google: googleVerification }),
+    ...(bingVerification && { other: { 'msvalidate.01': bingVerification } }),
+  },
   title: 'Suraj Dhal — Digital Marketer & AI Systems Builder',
   description:
     'Personal multi-layer portfolio, curated knowledge graph, and private vault for Suraj Dhal. Built with Apple Pro obsidian aesthetics and 21st.dev motion.',
@@ -25,14 +41,6 @@ export const metadata: Metadata = {
       'Personal multi-layer portfolio, curated knowledge graph, and private vault for Suraj Dhal.',
     url: 'https://surajdhal.com',
     siteName: 'Surajdhal.com',
-    images: [
-      {
-        url: '/assets/images/suraj-dhal-portrait.jpg',
-        width: 1024,
-        height: 1024,
-        alt: 'Suraj Dhal — Digital Marketer & AI Systems Builder',
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
@@ -41,7 +49,6 @@ export const metadata: Metadata = {
     title: 'Suraj Dhal — Digital Marketer & AI Systems Builder',
     description:
       'Personal multi-layer portfolio, curated knowledge graph, and private vault for Suraj Dhal.',
-    images: ['/assets/images/suraj-dhal-portrait.jpg'],
   },
 };
 

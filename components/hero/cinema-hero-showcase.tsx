@@ -6,7 +6,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useS
 import { cn } from '@/lib/utils';
 import ScrollDepthReveal from '../ui/scroll-depth-reveal';
 import { SpecSheetLeft, SpecSheetRight, SpecSheetStrip } from './hero-spec-sheet';
-import HeroModel360, { HERO_MODEL_SRC } from './hero-model-360';
+import HeroPhoto360, { HERO_360_SRC } from './hero-photo-360';
 
 // Depth layers behind the portrait, nearest first. The last one is a faint orange rim.
 const PORTRAIT_DEPTH = [
@@ -337,12 +337,12 @@ export default function CinemaHeroShowcase() {
               }}
               className="flex items-end justify-center self-end origin-bottom leading-none"
             >
-              {HERO_MODEL_SRC ? (
-                <HeroModel360
-                  src={HERO_MODEL_SRC}
-                  posterSrc="/assets/images/suraj-dhal-cutout-cropped.png"
+              {HERO_360_SRC ? (
+                <HeroPhoto360
+                  src={HERO_360_SRC}
+                  stillSrc="/assets/images/suraj-dhal-cutout-cropped.png"
                   alt="Suraj Dhal — Business, Technology & Digital Growth"
-                  className="h-[420px] sm:h-[520px] md:h-[640px] lg:h-[720px] xl:h-[760px] aspect-[4/5]"
+                  className="h-[420px] sm:h-[520px] md:h-[640px] lg:h-[720px] xl:h-[760px]"
                 />
               ) : (
                 <motion.div

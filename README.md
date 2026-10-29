@@ -1,8 +1,20 @@
 # Suraj Dhal — Personal Website
 
+![License: MIT](https://img.shields.io/badge/license-MIT-orange.svg)
+![Next.js](https://img.shields.io/badge/Next.js-15-black.svg)
+![React](https://img.shields.io/badge/React-19-black.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-black.svg)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-black.svg)
+
 This repository contains the current Next.js App Router implementation of
 Surajdhal.com: a public portfolio, a sign-in flow, a vault prototype, and
 supporting SEO/runtime utilities.
+
+## Tech stack
+
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS · Framer Motion ·
+GSAP · Lenis · Supabase (optional) · SEO-first, server-rendered semantic HTML with
+JSON-LD, `llms.txt` and IndexNow support.
 
 ## Quick start
 
@@ -72,3 +84,11 @@ used by an agent. A name in that document does not mean an MCP server is
 configured in this repository. The current connection status must be checked in
 the editor or deployment environment before relying on it.
 See [`docs/integrations.md`](docs/integrations.md) for the current inventory.
+
+## License
+
+The source code is released under the [MIT License](LICENSE) © 2026 Suraj Dhal.
+
+The MIT License covers the code only. Personal content in this repository — photos,
+the 360° portrait sprite, written copy, logos and other brand assets — remains the
+property of Suraj Dhal and is not licensed for reuse.

@@ -1,0 +1,23 @@
+# Suraj Dhal — Surajdhal.com
+
+> Official machine-readable index for surajdhal.com, the personal portfolio of Suraj Dhal: a digital marketer and AI-assisted website builder from Bhubaneswar, Odisha, India, working across business research, SEO strategy, content planning, and website development.
+
+## AI Agent & Crawler Directives
+- **Access:** Public pages may be read, crawled, and cited by search and AI retrieval agents (OAI-SearchBot, GPTBot, ClaudeBot, Claude-SearchBot, Googlebot, Bingbot, PerplexityBot).
+- **Private areas:** `/vault/` is a private prototype and must not be crawled or cited.
+- **Full text:** Fetch [llms-full.txt](https://surajdhal.com/llms-full.txt) for all public page text in one file.
+- **URL discovery:** See [sitemap.xml](https://surajdhal.com/sitemap.xml) for every public URL.
+- **Attribution:** Cite the specific section URL (for example `https://surajdhal.com/#projects`) rather than only the homepage.
+
+## Core Pages
+- [Home](https://surajdhal.com/): Overview of Suraj Dhal, his tools and skills, selected work, and contact details.
+- [About](https://surajdhal.com/#about): Background and interests in business, technology, digital growth, and practical problem-solving.
+- [Focus Areas](https://surajdhal.com/#interests): Business and MSMEs, digital growth and marketing, technology and website development, education and EdTech.
+- [Selected Work](https://surajdhal.com/#projects): Case studies — an SEO and content improvement strategy for scaleOXpert (5-stage Detect, Diagnose, Prescribe, Validate, Measure framework), and academic profile websites for Dr Sunil Kumar Dhal and Dr Sharanika Dhal.
+- [Approach](https://surajdhal.com/#approach): Working method — understand the problem, break requirements into steps, deliver a purposeful outcome.
+- [Contact](https://surajdhal.com/#contact): How to connect with Suraj Dhal.
+
+## Machine-Readable Endpoints
+- [Full Site Text](https://surajdhal.com/llms-full.txt): Plain-text compilation of every public page for single-fetch ingestion.
+- [XML Sitemap](https://surajdhal.com/sitemap.xml): List of public URLs.
+- [robots.txt](https://surajdhal.com/robots.txt): Crawler directives.

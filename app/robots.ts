@@ -1,21 +1,15 @@
 import { MetadataRoute } from 'next';
 
+const privatePaths = ['/vault/', '/api/admin/', '/private/'];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      { userAgent: '*', allow: '/', disallow: privatePaths },
       {
-        userAgent: '*',
+        userAgent: ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot'],
         allow: '/',
-        disallow: [
-          '/vault/',          // Restrict Tier 3 Admin Vault dashboard
-          '/api/admin/',      // Restrict admin API routes
-          '/private/',        // Restrict internal workspace paths
-        ],
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-        disallow: ['/vault/'],
+        disallow: privatePaths,
       },
     ],
     sitemap: 'https://surajdhal.com/sitemap.xml',
